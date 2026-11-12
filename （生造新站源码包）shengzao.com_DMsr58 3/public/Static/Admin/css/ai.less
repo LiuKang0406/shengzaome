@@ -1,0 +1,252 @@
+body{
+    overflow-x: hidden;
+    background-color: #fff;
+}
+.aimain {
+    width: 100vw;
+    background-color: #fff;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.aibody {
+    width: 100vw;
+    height: auto;
+    flex: 1;
+}
+
+.aifooter {
+    padding: 15px 0;
+    width: 100vw;
+    overflow-x: hidden;
+    box-sizing: border-box;
+    border-top: 1px solid #ddd;
+    background-color: #f2f2f2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+}
+
+.hg {
+    height: 120px;
+}
+
+
+.footercenter {
+    display: flex;
+    width: 1220px;
+    box-sizing: border-box;
+    align-items: flex-start;
+    justify-content: space-between;
+    .selecter{
+        width: 120px;
+        border-radius: 2px;
+        height: 45px;
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        box-sizing: border-box;
+        resize: none;
+        border-radius: 2px;
+        border:none;
+        margin-right: 15px;
+        color: #999;
+        padding: 0 15px;
+    }
+    .checkbox {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        cursor: pointer;
+        height: 45px;
+        box-sizing: border-box;
+        padding: 0 15px;
+        background-color: #fff;
+        color: #999;
+        font-size: 14px;
+        user-select: none;
+
+        input {
+            display: none;
+        }
+
+        em {
+            font-style: normal;
+        }
+
+        input[type="checkbox"]:checked+span {
+            height: 18px;
+            width: 18px;
+            margin-right: 10px;
+            background-color: #3cba92;
+            background-image: url(../imgs/yes.png);
+            background-repeat: no-repeat;
+            background-size: 12px 12px;
+            background-position: center center;
+        }
+
+        span {
+            height: 18px;
+            width: 18px;
+            margin-right: 10px;
+            background-color: #ddd;
+            background-image: url(../imgs/no.png);
+            background-repeat: no-repeat;
+            background-size: 12px 12px;
+            background-position: center center;
+        }
+    }
+
+    .textarea {
+        flex: 1;
+        width: 100px;
+        border-radius: 2px;
+        padding: 10px;
+        display: flex;
+        align-items: center;
+        margin-right: 15px;
+        justify-content: flex-start;
+        box-sizing: border-box;
+        resize: none;
+        border-radius: 2px;
+    }
+
+    button,.clear{
+        width: 90px;
+        border-radius: 2px;
+        height: 45px;
+        background-color: #3cba92;
+        border: none;
+        box-sizing: border-box;
+        color: #fff;
+        cursor: pointer;
+        margin-left: 15px;
+        font-size: 14px;
+        &:active{
+            opacity: 0.75;
+        }
+    }
+
+    .clear {
+        background-color: #999;
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+}
+
+.aibody {
+    margin: 0 auto;
+    box-sizing: border-box;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    .scrollbox {
+        padding-bottom: 130px;
+        width: 100vw;
+    }
+    .ai {
+        background-color: #daffed;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        .center{
+            width: 1220px;
+            display: flex;
+            align-items: flex-start;
+            padding: 15px 0;
+            justify-content: flex-start;
+        }
+        .thumb {
+            background-color: #fff;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            flex-shrink: 0;
+            align-items: center;
+            justify-content: center;
+            border-radius: 2px;
+
+            img {
+                width: 25px;
+                height: 25px;
+            }
+        }
+        p{
+            margin: 0;
+        }
+        .info {
+            margin-left: 15px;
+            padding: 15px;
+            max-width: 45%;
+            box-sizing: border-box;
+            line-height: 1.5;
+            border-radius: 2px;
+            font-size: 14px;
+            color: #333;
+            background-color: #fff;
+            box-shadow: 0 0 5px #dddddd;
+
+            .tools {
+                display: flex;
+                align-items: flex-start;
+                justify-content: flex-start;
+                padding-top: 15px;
+                i{
+                    height: 30px;
+                    padding: 0 10px;
+                    border-radius: 2px;
+                    display: flex;
+                    cursor: pointer;
+                    align-items: center;
+                    font-size: 12px;
+                    user-select: none;
+                    font-style: normal;
+                    justify-content: center;
+                    border:1px solid #ddd;
+                    background-color: #fff;
+                    color: #999;
+                    margin-right: 15px;
+                    &:active{
+                        background-color: #f2f2f2;
+                    }
+                    img{
+                        width: 15px;
+                        height: 15px;
+                        margin-right: 5px;
+                    }
+                }
+            }
+        }
+    }
+
+    .user {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: #fff;
+        .center{
+            width: 1220px;
+            display: flex;
+            padding: 15px 0;
+            align-items: flex-start;
+            justify-content: flex-end;
+        }
+        .info {
+            padding: 15px;
+            max-width: 45%;
+            box-sizing: border-box;
+            line-height: 1.5;
+            border-radius: 2px 0 2px 2px;
+            font-size: 14px;
+            color: #333;
+            background-color: #e4e4e4;
+        }
+    }
+}

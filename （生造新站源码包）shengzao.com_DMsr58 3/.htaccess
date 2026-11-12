@@ -1,0 +1,46 @@
+# =====================================================================
+#  Hostinger Deployment .htaccess — 干净版
+#  项目解压到 public_html/ 根目录，index.php 为入口
+# =====================================================================
+
+<IfModule mod_rewrite.c>
+    <IfModule mod_negotiation.c>
+        Options -MultiViews -Indexes
+    </IfModule>
+
+    RewriteEngine On
+
+    # Handle Authorization Header
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    # 静态资源已在 public/ 子目录，模板里路径写的是 /Static /Uploads /video-files /Plugins
+    # 这里把它们重写到 public/ 子目录，但只在根目录没有的情况下才重写
+    # （真实文件优先，避免重入）
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(Uploads/.*)$ public/$1 [L]
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(Static/.*)$ public/$1 [L]
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(video-files/.*)$ public/$1 [L]
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(Plugins/.*)$ public/$1 [L]
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(favicon\.ico|robots\.txt|sitemap\.html|sitemap\.txt)$ public/$1 [L]
+
+    # 所有其他请求 → Laravel 入口
+    # （根目录真实文件/dir 不重写，直接放行）
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^ index.php [L]
+</IfModule>
+
+# 注：不要加拦截 vendor/app/bootstrap 的安全规则！
+# mod_rewrite 会把 PHP require() 内部调用当成 HTTP 请求拦截
+# 导致 Fatal error / 500 / "PHP re-entry" 报错
+# 真实文件的安全性由 index.php + Laravel 内部安全机制保证

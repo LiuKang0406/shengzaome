@@ -1,0 +1,471 @@
+#admin {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+#header {
+  height: 40px;
+  background-color: #3cba92;
+  display: flex;
+  align-items: center;
+}
+#header > span {
+  height: 40px;
+  display: flex;
+  width: 170px;
+  align-items: center;
+  background-color: #3cba92;
+  font-size: 22px;
+  font-weight: bold;
+  color: #fff;
+  padding: 5px;
+}
+#header > span img {
+  height: 80%;
+  margin-left: 10px;
+  margin-right: 5px;
+}
+#header .tools {
+  flex: 1;
+  display: flex;
+  font-weight: 300;
+  justify-content: flex-start;
+  font-size: 14px;
+  align-items: center;
+  padding-right: 15px;
+  color: #fff;
+}
+#header .tools .tipinfo {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  font-weight: normal;
+  padding-left: 15px;
+  justify-content: flex-start;
+}
+#header .tools a {
+  width: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  font-size: 15px;
+  text-decoration: none;
+  transition: all 300ms;
+  color: #fff;
+}
+#header .tools a:first-child {
+  border-left: none;
+}
+#header .tools a:hover {
+  background-color: #fff;
+  color: #3cba92;
+  transition: all 300ms;
+}
+#header .tools a:hover i {
+  font-size: 16px;
+  color: #3cba92;
+}
+#header .tools i {
+  color: #fff;
+}
+#body {
+  height: calc(100% - 40px);
+  display: flex;
+  justify-content: space-between;
+}
+#body .center {
+  flex: 1;
+  height: 100%;
+  overflow: hidden;
+}
+#body .center #rightiframe {
+  width: 100%;
+  height: 100%;
+}
+#body .left {
+  width: 170px;
+  height: 100%;
+  background-color: #e4e4e4;
+  border-right: 1px solid #ddd;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+#body .left a {
+  text-decoration: none;
+}
+#body .left dl {
+  margin: 0;
+  padding: 0;
+}
+#body .left dl dt {
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  user-select: none;
+  cursor: pointer;
+  padding: 7px 15px;
+}
+#body .left dl dt:hover {
+  box-sizing: border-box;
+  background-color: #f2f2f2;
+  position: relative;
+  transition: all 300ms;
+}
+#body .left dl dt:hover * {
+  color: #0ba360;
+}
+#body .left dl dt:hover::before {
+  content: ' ';
+  width: 5px;
+  height: 100%;
+  position: absolute;
+  background-color: #0ba360;
+  top: 0;
+  left: 0;
+  z-index: 999;
+  transition: all 300ms;
+}
+#body .left dl dt a {
+  display: flex;
+  flex: 1;
+}
+#body .left dl dt span {
+  flex: 1;
+  color: #333;
+  height: 25px;
+  display: flex;
+  font-size: 14px;
+  align-items: center;
+}
+#body .left dl dt small {
+  height: 25px;
+  display: flex;
+  width: 35px;
+  justify-content: flex-start;
+  align-items: center;
+}
+#body .left dl dt small img {
+  width: 17px;
+  height: 17px;
+}
+#body .left dl dt.activeTop {
+  box-sizing: border-box;
+  background-color: #ddd;
+  position: relative;
+  transition: all 300ms;
+}
+#body .left dl dt.activeTop::before {
+  content: ' ';
+  width: 5px;
+  height: 100%;
+  position: absolute;
+  background-color: #0ba360;
+  top: 0;
+  left: 0;
+  z-index: 999;
+  transition: all 300ms;
+}
+#body .left dl dt.activeTop * {
+  color: #0ba360;
+}
+#body .left dl dd {
+  display: none;
+  margin: 0;
+}
+#body .left dl dd.active {
+  border-top: none;
+  display: block;
+}
+#body .left dl dd.active .li a {
+  display: flex;
+  align-items: center;
+  color: #333;
+  background: #f2f2f2;
+  justify-content: flex-start;
+  padding: 10px 15px 10px 50px;
+  font-size: 14px;
+}
+#body .left dl dd.active .li a span {
+  font-size: 14px;
+}
+#body .left dl dd.active .li a:hover {
+  color: #0ba360;
+  text-decoration: none;
+}
+#body .left dl dd.active .activelinks {
+  color: #0ba360 !important;
+}
+#body .left dl dd.active .activelinks i {
+  color: #0ba360 !important;
+}
+#wrapall {
+  padding: 15px;
+}
+.toolbox {
+  flex: 1;
+  justify-content: flex-end;
+}
+.tab-style {
+  padding: 15px !important;
+}
+.icon-folder {
+  background: url(../imgs/folder.png) left 7px center no-repeat;
+  background-size: 21px 21px;
+  padding-left: 32px !important;
+}
+.icon-word {
+  background: url(../imgs/word.png) left 7px center no-repeat;
+  background-size: 21px 21px;
+  padding-left: 32px !important;
+}
+.icon-page {
+  background: url(../imgs/file.png) left 7px center no-repeat;
+  background-size: 21px 21px;
+  padding-left: 32px !important;
+}
+.nodata {
+  height: 400px;
+  font-size: 14px;
+  padding-top: 300px;
+  font-weight: 300;
+  display: flex;
+  align-items: center;
+  color: #999;
+  justify-content: center;
+  background: #f2f2f2 url(../icons/none.svg) top 40px center no-repeat;
+  background-size: 370px 270px;
+}
+#login {
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f2f2f2;
+}
+#login .center {
+  width: 400px;
+  padding: 40px;
+  background-color: #f2f2f2;
+}
+#login .center dl {
+  margin-bottom: 0;
+}
+#login .center dt {
+  font-size: 28px;
+  color: #666;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+}
+#login .center dt i {
+  color: #000;
+  margin-right: 10px;
+  font-size: 32px;
+}
+#login .center dt span {
+  color: #000;
+}
+#login .center dd {
+  display: flex;
+  padding: 0;
+  margin: 0 0 15px 0;
+  align-items: center;
+  justify-content: space-between;
+}
+#login .center dd:last-child {
+  margin-bottom: 0;
+}
+#login .center dd > span {
+  height: 40px;
+  display: flex;
+  width: 50px;
+  background: #f2f2f2;
+  border: 1px solid #ddd;
+  align-items: center;
+  border-right: none;
+  justify-content: center;
+}
+#login .center dd > span i {
+  color: #5cb85c;
+  font-size: 18px;
+}
+#login .center dd input {
+  flex: 1;
+  height: 40px;
+  border: 1px solid #ddd;
+  padding: 0 10px;
+  font-size: 14px;
+}
+#login .center dd input:focus {
+  border: 1px solid #5cb85c;
+}
+#login .center dd input::placeholder {
+  color: #999;
+}
+#login .center dd button {
+  flex: 1;
+  height: 40px;
+  border: none;
+  background-color: #3cba92;
+  padding: 0 5px;
+  color: #fff;
+  cursor: pointer;
+  font-size: 18px;
+  letter-spacing: 5px;
+  font-weight: bold;
+}
+#login .center dd button:active {
+  opacity: 0.85;
+}
+#login .binfo {
+  font-size: 13px;
+  color: #999;
+  font-weight: 300;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end !important;
+}
+.boxtool {
+  display: flex;
+  margin: 0 0 15px 0;
+  justify-content: flex-start;
+}
+.boxtool > a {
+  padding: 10px;
+  border: 1px solid #ddd;
+  background-color: #f2f2f2;
+}
+.boxtool > a dl {
+  display: flex;
+  margin: 0;
+}
+.boxtool > a dl dt {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.boxtool > a dl dt i {
+  color: #3cba92;
+  font-size: 24px;
+}
+.boxtool > a dl dd {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  justify-content: flex-start;
+  align-items: center;
+  font-size: 14px;
+  color: #333;
+}
+.boxtool .a,
+.boxtool .b,
+.boxtool .c,
+.boxtool .d,
+.boxtool .e,
+.boxtool .f {
+  margin-right: 10px;
+  width: 140px;
+}
+#spiderbox {
+  border: 1px solid #ddd;
+  margin: 10px 0 0 0;
+}
+#spiderbox .title {
+  padding: 10px;
+  background-color: #f2f2f2;
+  border-bottom: 1px solid #ddd;
+}
+#spiderbox ul {
+  background-color: #fff;
+  padding: 10px;
+  margin: 0;
+  list-style: none;
+}
+#spiderbox li {
+  display: flex;
+  padding: 7px 0;
+  justify-content: flex-start;
+}
+#spiderbox li > span {
+  width: 240px;
+  font-size: 14px;
+  color: #666;
+}
+#spiderbox li > div {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+}
+#spiderbox li > div strong {
+  font-weight: normal;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  height: 20px;
+  border-radius: 20px;
+}
+.lrbox {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+.lrbox .fileImages dl,
+.lrbox .fileImages dt,
+.lrbox .fileImages dd {
+  list-style: none!important;
+  padding: 0;
+  margin: 0;
+}
+.lrbox .fileImages dl img,
+.lrbox .fileImages dt img,
+.lrbox .fileImages dd img {
+  margin-right: 15px;
+}
+.lrbox .fileImages dd,
+.lrbox .fileImages dt {
+  padding: 7px 10px;
+  background-color: #f2f2f2;
+  margin-bottom: 1px;
+  display: flex;
+  min-width: 200px;
+  align-items: center;
+  font-size: 14px;
+  color: #666;
+  justify-content: flex-start;
+}
+.lrbox .fileImages dd:hover,
+.lrbox .fileImages dt:hover {
+  cursor: pointer;
+  background-color: #e4e4e4;
+}
+.lrbox .fileImages dd img,
+.lrbox .fileImages dt img {
+  width: 25px;
+  height: 25px;
+}
+.lrbox .fileImages dd span,
+.lrbox .fileImages dt span {
+  margin-left: 10px;
+}
+.lrbox .fileImages dt.active {
+  background-color: #e4e4e4;
+}
+.lrbox .fileImages dd.active {
+  background-color: #e4e4e4;
+}
+.fileImagesList {
+  flex: 1;
+}
+.fileImagesList .thimgs {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  cursor: pointer;
+}
