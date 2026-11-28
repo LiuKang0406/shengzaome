@@ -31,7 +31,7 @@ body {
   font-size: 14px;
   padding: 3vw;
 }
-.top h1 {
+.top .companyName {
   font-size: 18px;
   font-weight: bold;
   margin-bottom: 4vw;
@@ -152,6 +152,9 @@ header .center .bohao img {
   width: 100vw;
   height: 45vw;
   display: block;
+  object-fit: contain;
+  object-position: center;
+  background-color: #f3f3f3;
 }
 .gonggao {
   padding: 3vw;
@@ -921,7 +924,8 @@ footer .footerBottom {
   margin: 3vw;
   background-color: #fff;
 }
-.articleArticle h3 {
+.articleArticle h3,
+.articleArticle h1.articleTitle {
   line-height: 1.8;
   font-size: 20px;
   font-weight: bold;
@@ -963,26 +967,55 @@ footer .footerBottom {
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
+  gap: 3vw;
   padding: 5vw 3vw;
   color: #fff;
+}
+.articleArticle.videoWatch .videoPlayer {
+  margin: 0 0 4vw;
+  background-color: #000;
+}
+.articleArticle.videoWatch .videoPlayer video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  background-color: #000;
 }
 .articleArticle .zxLink a,
 .articleArticle .zxLink p {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 18px;
-  font-weight: 300;
+  font-size: 14px;
+  font-weight: 400;
 }
 .articleArticle .zxLink a {
-  font-size: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
   font-weight: bold;
-  margin-bottom: 3vw;
+  line-height: 1.2;
+  padding: 2.6vw 5vw;
+  margin: 0;
+  border-radius: 999px;
   color: #fff;
+  background-color: #D9001B;
+}
+.articleArticle .zxLink a.msgLink {
+  margin-left: 0;
+  color: #004da0;
+  background-color: #fff;
+  border: 1px solid #fff;
+  box-sizing: border-box;
 }
 .articleArticle .zxLink p {
-  font-size: 16px;
+  flex-basis: 100%;
+  font-size: 12px;
   font-weight: 200;
+  margin-top: 1vw;
+  opacity: 0.85;
 }
 .articleArticle .info {
   display: flex;

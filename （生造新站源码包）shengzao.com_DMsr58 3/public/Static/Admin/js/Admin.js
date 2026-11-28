@@ -304,26 +304,17 @@ var content_text = function (content_obj) {
                 var formData = new FormData();
                 var input = document.createElement("input");
                 input.setAttribute("type", "file");
-                input.setAttribute("accept", "video/mp4,video/AVI,video/mov,video/FLV,video/rmvb,video/mtv,video/mpeg");
+                input.setAttribute("accept", "video/mp4");
                 input.onchange = function(e) {
                     let file = this.files[0];
                     $.fn.lodingtip(true);
-                    let ext = file.name.split(".")[1];
-                    if (
-                        ext !== "mp4" &&
-                        ext !== "AVI"&&
-                        ext !== "mov"&&
-                        ext !== "FLV"&&
-                        ext !== "rmvb"&&
-                        ext !== "wmv"&&
-                        ext !== "mtv"&&
-                        ext !== "mpg"&&
-                        ext !== "mpeg"
-                    ) {
+                    let ext = (file.name.split(".").pop() || "").toLowerCase();
+                    if (ext !== "mp4") {
                         $.fn.alertshoweasy({
-                            title: '上传资源只能是 AVI/mov/rmvb/FLV/mp4/wmv/mtv/mpg/mpeg 格式的视频!',
+                            title: '只支持 MP4 格式（H.264 编码）的视频，请先转码再上传！',
                             icon: "fa fa-meh-o"
                         });
+                        $.fn.lodingtip(false);
                         return false;
                     }
                     formData.set('file',file);

@@ -7,6 +7,7 @@ Route::group(array('prefix'=>'/','namespace'=>'Home\Home',"middleware"=>["CheckW
 
     // ===== SEO: sitemap 路由必须在 {category} 通配符之前 =====
     Route::get('sitemap.xml', 'SitemapController@xml')->name('sitemap.xml');
+    Route::get('sitemap-video.xml', 'SitemapController@videoXml')->name('sitemap.video');
     Route::get('sitemap.txt', 'SitemapController@txt')->name('sitemap.txt');
 
     // ===== 正常前端路由 =====

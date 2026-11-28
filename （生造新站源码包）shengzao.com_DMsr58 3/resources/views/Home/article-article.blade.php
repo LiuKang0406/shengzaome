@@ -39,8 +39,13 @@
                     <div class="wraing">
                         <p>Website Notice: Some content in this article is collected from online sources. If any infringement occurs, please notify us through proper channels.</p>
                     </div>
+                    @php
+                        $waNumber = $company->whatsapp_number ?? '8617600380406';
+                        $waText = rawurlencode('Inquiry Source: ' . url()->current());
+                    @endphp
                     <div class="zxLink">
-                        <a href="{{$set->other_code}}"  target="_blank">Contact Us</a>
+                        <a href="https://wa.me/{{ $waNumber }}?text={{ $waText }}" target="_blank" rel="noopener">Contact Us</a>
+                        <a class="msgLink" href="/message" target="_blank">Leave a Message</a>
                         <p>24/7 Free Hotline {{$company->company_400}}</p>
                     </div>
                 </div>

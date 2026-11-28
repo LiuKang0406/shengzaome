@@ -99,3 +99,10 @@
     @json($articleJsonLd)
     </script>
     @endif
+
+    <!-- JSON-LD VideoObject -->
+    @if (!empty($seo_video))
+    <script type="application/ld+json">
+    @json($seo_video)
+    </script>
+    @endif

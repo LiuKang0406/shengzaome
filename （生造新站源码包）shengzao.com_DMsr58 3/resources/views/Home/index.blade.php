@@ -188,7 +188,7 @@
 
     <div class="titleTool mrt0">
         <div class="left">
-            <strong>OUR HONNER</strong>
+            <strong>Honor Credentials</strong>
             <p>Honor Credentials</p>
         </div>
         <div class="right">

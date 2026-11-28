@@ -25,3 +25,4 @@ Disallow: /.env
 
 # Sitemap — XML preferred
 Sitemap: https://shengzaome.com/sitemap.xml
+Sitemap: https://shengzaome.com/sitemap-video.xml

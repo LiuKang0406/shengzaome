@@ -1,6 +1,6 @@
 <div class="top">
     <div class="center flex-start">
-        <h1>{{$company->company_name}}</h1>
+        <div class="companyName">{{$company->company_name}}</div>
         <p class="flex-end">{{$company->company_other}}</p>
     </div>
 </div>
