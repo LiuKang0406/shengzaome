@@ -1,7 +1,7 @@
 #!/bin/bash
 # Hostinger 一键部署 —— 最终版
 # 新增 Symfony FileBag 修复（full_path key 兼容 PHP 8.2+/Chrome 88+）
-APP_ROOT="/Users/liukang/Desktop/英文官网/（生造新站源码包）shengzao.com_DMsr58 3"
+APP_ROOT="$(cd "$(dirname "$0")" && pwd)/（生造新站源码包）shengzao.com_DMsr58 3"
 REMOTE=u368844647@195.179.237.76
 SSH_KEY="-p 65002 -o ConnectTimeout=10"
 ROOT=/home/u368844647/domains/shengzaome.com/public_html
@@ -25,6 +25,26 @@ echo ""
 # 3) rsync 同步
 echo "[3/4] 同步文件..."
 SYNC_LIST=(
+  # === SEO 相关（不含 .env — 永远不覆盖远程 .env） ===
+  ".htaccess"
+  "config/database.php"
+  "routes/home.php"
+  "app/Http/Controllers/Home/Home/SitemapController.php"
+  "public/robots.txt"
+  "resources/views/Home/Public/seo-head.blade.php"
+  "resources/views/Home/Public/header.blade.php"
+  "resources/views/Home/Public/footer.blade.php"
+  "resources/views/Home/index.blade.php"
+  "resources/views/Home/list-article.blade.php"
+  "resources/views/Home/list-images.blade.php"
+  "resources/views/Home/list-images2.blade.php"
+  "resources/views/Home/list-images3.blade.php"
+  "resources/views/Home/list-images-other.blade.php"
+  "resources/views/Home/article-article.blade.php"
+  "resources/views/Home/image-article.blade.php"
+  "resources/views/Home/page.blade.php"
+  "resources/views/Home/pageform.blade.php"
+  # === 原有列表 ===
   "config/subsites.php"
   "app/Http/Middleware/SubsiteSwitch.php"
   "app/Http/Kernel.php"

@@ -46,11 +46,13 @@ return [
         'mysql' => [
             'driver' => 'mysql',
             'url' => env('DATABASE_URL'),
-            'host' => env('DB_HOST', '127.0.0.1'),
-            'port' => env('DB_PORT', '3306'),
-            'database' => env('DB_DATABASE', 'forge'),
-            'username' => env('DB_USERNAME', 'forge'),
-            'password' => env('DB_PASSWORD', ''),
+            // Hostinger 上 .env 里的密码含特殊字符且 PHP-FPM/LSPHP 不解析 env()
+            // 直接硬编码避免 opcache / env 兼容性问题
+            'host' => 'localhost',
+            'port' => '3306',
+            'database' => 'u368844647_shengzao',
+            'username' => 'u368844647_kevin',
+            'password' => 'oM4&#1D#',
             'unix_socket' => env('DB_SOCKET', ''),
             'charset' => 'utf8mb4',
             'collation' => 'utf8mb4_unicode_ci',

@@ -4,9 +4,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
-    <title>{{$category->seo_title}}</title>
-    <meta name="keywords" content="{{$category->keywords}}"/>
-    <meta name="description" content="{{$category->description}}"/>
+    @php
+        $seo_title = $category->seo_title ?? ($category->type_name ?? '');
+        $seo_keywords = $category->keywords ?? '';
+        $seo_description = $category->description ?? '';
+        $seo_type = 'website';
+    @endphp
+    @include('Home.Public.seo-head')
     @include('Home.Public.resouce')
 </head>
 

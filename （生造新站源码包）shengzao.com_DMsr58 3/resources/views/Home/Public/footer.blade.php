@@ -83,3 +83,125 @@
 @include('WebPlugins.kefu')
 
 {!! $set->baidu_sem ?? '' !!}
+
+<!-- ====== Google Translate Widget ====== -->
+<!-- 隐藏原生 element，用自定义按钮控制 -->
+<div id="google_translate_element" style="display:none"></div>
+
+<script type="text/javascript">
+window.__GOOGLE_TRANSLATE_CONFIG = {
+    defaultLang: 'en',
+    // 页面中文骨架自动触发翻译
+    autoTranslate: true
+};
+
+function googleTranslateElementInit() {
+    new google.translate.TranslateElement({
+        pageLanguage: 'en',
+        includedLanguages: 'en,zh-CN,zh-TW,ja,ko,fr,de,es,ru,ar',
+        layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+        autoDisplay: false
+    }, 'google_translate_element');
+
+    // 如果 cookie 有语言偏好，自动应用
+    var saved = document.cookie.match(/(?:^|;\s*)googtrans=([^;]+)/);
+    if (saved && saved[1]) {
+        // 已有 cookie（用户之前选过），什么也不做
+    } else if (window.__GOOGLE_TRANSLATE_CONFIG.autoTranslate) {
+        // 默认自动把剩余中文翻成英文 — 设 cookie 触发 translate
+        document.cookie = "googtrans=/zh-CN/en; path=/; domain=." + location.host.replace(/^www\./, "");
+    }
+}
+
+// 自定义语言按钮
+(function(){
+    var switchBox = document.getElementById('langSwitch');
+    if (!switchBox) return;
+
+    var btn = switchBox.querySelector('.lang-btn');
+    var menu = switchBox.querySelector('.lang-menu');
+    var btns = switchBox.querySelectorAll('.lang-menu button');
+
+    // 读取当前 cookie
+    function currentLang() {
+        var m = document.cookie.match(/(?:^|;\s*)googtrans=([^;]+)/);
+        if (!m) return 'en';
+        var parts = decodeURIComponent(m[1]).split('/');
+        return parts[2] || 'en';
+    }
+
+    // 更新按钮显示
+    function updateLabel() {
+        var code = currentLang();
+        var names = {'en':'English','zh-CN':'简体中文','zh-TW':'繁體中文','ja':'日本語','ko':'한국어',
+                     'fr':'Français','de':'Deutsch','es':'Español','ru':'Русский','ar':'العربية'};
+        btn.querySelector('span').textContent = names[code] || code;
+    }
+
+    // 设置 cookie + 刷新
+    function setLang(code) {
+        document.cookie = "googtrans=/auto/" + code + "; path=/; domain=." + location.host.replace(/^www\./, "");
+        location.reload();
+    }
+
+    // 下拉开关
+    btn.addEventListener('click', function(e){
+        e.stopPropagation();
+        menu.style.display = menu.style.display === 'none' ? 'block' : 'none';
+    });
+
+    btns.forEach(function(b){
+        b.addEventListener('click', function(){
+            setLang(this.dataset.lang);
+        });
+    });
+
+    document.addEventListener('click', function(e){
+        if (!switchBox.contains(e.target)) menu.style.display = 'none';
+    });
+
+    updateLabel();
+})();
+</script>
+
+<script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+<!-- Google Translate 样式补丁 -->
+<style>
+/* 隐藏原生顶部栏 */
+.goog-te-banner-frame { display: none !important; }
+body { top: 0 !important; }
+/* 隐藏原生 select（我们用自定义按钮）*/
+#google_translate_element select,
+.goog-te-gadget-simple { display: none !important; }
+
+/* 自定义语言按钮 */
+.lang-switch { position: relative; margin-left: auto; }
+.lang-btn {
+    background: linear-gradient(135deg,#1a73e8,#0d47a1);
+    color: #fff; border: none; border-radius: 20px;
+    padding: 8px 16px; font-size: 13px; cursor: pointer;
+    display: flex; align-items: center; gap: 6px;
+    font-weight: 500; box-shadow: 0 2px 8px rgba(26,115,232,.3);
+    transition: transform .15s, box-shadow .15s;
+}
+.lang-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(26,115,232,.45); }
+.lang-menu {
+    position: absolute; top: 110%; right: 0; margin: 4px 0 0;
+    background: #fff; border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(0,0,0,.15);
+    padding: 6px; min-width: 160px;
+    list-style: none; z-index: 9999;
+}
+.lang-menu li button {
+    width: 100%; text-align: left; padding: 8px 14px;
+    background: transparent; border: none; border-radius: 6px;
+    font-size: 13px; color: #333; cursor: pointer;
+    transition: background .15s;
+}
+.lang-menu li button:hover { background: #e8f0fe; color: #1a73e8; }
+@media (max-width: 768px) {
+    .lang-btn { padding: 6px 12px; font-size: 12px; }
+    .lang-btn span { display: none; }
+}
+</style>

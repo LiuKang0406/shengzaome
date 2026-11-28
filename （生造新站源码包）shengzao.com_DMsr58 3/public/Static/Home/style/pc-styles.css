@@ -71,7 +71,7 @@ body {
 .top .center::before {
   content: " ";
   background-color: #004da0;
-  width: 250px;
+  width: 450px;
   height: 40px;
   position: absolute;
   left: 0;
@@ -81,7 +81,7 @@ body {
 .top .center::after {
   content: " ";
   position: absolute;
-  left: 250px;
+  left: 450px;
   top: 0;
   z-index: 3;
   width: 0;
@@ -317,6 +317,7 @@ header .telBox {
 }
 .gonggao .scroll {
   flex: 1;
+  padding-left: 35px;
   padding-right: 20px;
   display: flex;
   height: 25px;
@@ -553,14 +554,15 @@ header .telBox {
 .aboutBox {
   min-height: 800px;
   display: flex;
-  align-items: flex-start;
+  align-items: stretch;
   margin: 0 auto;
   width: 1240px;
   justify-content: space-between;
 }
 .aboutBox .left {
   width: 50%;
-  height: 800px;
+  min-height: 800px;
+  height: auto;
   background-color: #004da0;
   box-sizing: border-box;
   padding: 40px;
@@ -628,7 +630,8 @@ header .telBox {
 }
 .aboutBox .right {
   width: 50%;
-  height: 800px;
+  min-height: 800px;
+  height: auto;
   background-color: #D9001B;
   background-image: url(../imgs/logof.png);
   background-size: auto auto;
@@ -758,11 +761,15 @@ header .telBox {
 }
 .videoBox .videoLi a div {
   width: 100%;
-  text-overflow: ellipsis;
-  overflow: hidden;
-  white-space: nowrap;
+  word-break: break-word;
+  line-height: 1.5;
   box-sizing: border-box;
-  display: flex;
+  /* 标题固定两行，超出省略，保证卡片高度一致 */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  min-height: 82px;
   background-color: #fff;
   font-size: 14px;
   padding: 20px;
@@ -992,7 +999,8 @@ footer .footerBody {
   padding-bottom: 40px;
 }
 footer .footerBody .center {
-  width: 1240px;
+  width: 1400px;
+  max-width: calc(100% - 40px);
   display: flex;
   align-items: flex-start;
   justify-content: flex-start;
@@ -1000,6 +1008,7 @@ footer .footerBody .center {
 footer .footerBody .link {
   padding-top: 40px;
   padding-right: 50px;
+  flex: 0 0 auto;
 }
 footer .footerBody .link > a {
   font-size: 18px;
@@ -1009,6 +1018,10 @@ footer .footerBody .link > a {
   align-items: center;
   justify-content: flex-start;
   margin-bottom: 20px;
+  white-space: nowrap;
+}
+footer .footerBody .link ul {
+  max-width: 150px;
 }
 footer .footerBody .link ul li a {
   font-size: 14px;
@@ -1016,6 +1029,8 @@ footer .footerBody .link ul li a {
   margin-bottom: 20px;
   font-weight: 300;
   color: #fff;
+  white-space: normal;
+  word-break: break-word;
 }
 footer .footerBody .link ul li a:hover {
   color: #D9001B;
@@ -1036,6 +1051,7 @@ footer .footerBody dl img {
 footer .footerBody dl dt {
   font-weight: bold;
   font-size: 18px;
+  white-space: nowrap;
 }
 footer .footerBody dl dd {
   padding-top: 20px;

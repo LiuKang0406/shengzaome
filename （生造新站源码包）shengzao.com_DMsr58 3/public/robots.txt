@@ -1,3 +1,27 @@
+# robots.txt for shengzaome.com
 User-agent: *
 Allow: /
-Sitemap: https://www.92526.cn/sitemap.txt
+
+# Allow major search engines
+User-agent: Googlebot
+Allow: /
+User-agent: Bingbot
+Allow: /
+User-agent: Baidu Spider
+Allow: /
+User-agent: Yandex
+Allow: /
+
+# Disallow sensitive / admin paths
+Disallow: /admin/
+Disallow: /index.php/admin/
+Disallow: /vendor/
+Disallow: /app/
+Disallow: /bootstrap/
+Disallow: /storage/
+Disallow: /.git/
+Disallow: /node_modules/
+Disallow: /.env
+
+# Sitemap — XML preferred
+Sitemap: https://shengzaome.com/sitemap.xml

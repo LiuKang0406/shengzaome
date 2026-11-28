@@ -4,9 +4,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
-    <title>{{ $webset->web_title }}</title>
-    <meta name="keywords" content="{{ $webset->web_keywords }}" />
-    <meta name="description" content="{{ $webset->web_description }}" />
+    @php
+        $seo_title = '';
+        $seo_keywords = $webset->web_keywords ?? '';
+        $seo_description = $webset->web_description ?? '';
+        $seo_type = 'website';
+    @endphp
+    @include('Home.Public.seo-head')
     @include('Home.Public.resouce')
 </head>
 

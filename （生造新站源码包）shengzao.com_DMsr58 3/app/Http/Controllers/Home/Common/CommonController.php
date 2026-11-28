@@ -134,6 +134,9 @@ class CommonController extends Controller
 EOF;
             $view->with('INDEXTDK', $INDEXTDK);
 
+            // === Site base URL（SEO canonical/OG 用） ===
+            $view->with('baseUrl', rtrim(config('app.url', 'https://shengzaome.com'), '/'));
+
             // === Friendlinks ===
             if (!Cache::has('friendlinks')) {
                 $friendlinks = Friendlinks::get_frientlinks(50);

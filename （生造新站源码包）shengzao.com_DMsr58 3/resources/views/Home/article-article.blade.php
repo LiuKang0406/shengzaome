@@ -4,9 +4,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
-    <title>{{$article->title}}_{{$category->seo_title}}</title>
-    <meta name="keywords" content="{{$article->keywords}}"/>
-    <meta name="description" content="{{$article->description}}"/>
+    @php
+        $seo_title = $article->title . ' | ' . ($category->type_name ?? '');
+        $seo_keywords = $article->keywords ?? $category->keywords ?? '';
+        $seo_description = $article->description ?? ($article->title ?? '');
+        $seo_type = 'article';
+        $seo_image = !empty($article->litpic) ? url($article->litpic) : ($baseUrl ?? 'https://shengzaome.com') . '/Static/Home/imgs/logo.png';
+    @endphp
+    @include('Home.Public.seo-head')
     @include('Home.Public.resouce')
 </head>
 
@@ -23,8 +28,12 @@
                 @include('Home.Public.breadmenu')
 
                 <div class="articleArticle">
-                    <h3>{{$article->title}}</h3>
-                    <div class="info"><small>Published: {{date('Y-m-d',strtotime($article->created_at))}}</small><small>Views: {{$article->click}}</small><small class="back" onclick="history.back()">Back</small></div>
+                    <h1>{{$article->title}}</h1>
+                    <div class="info">
+                        <small>Published: <time datetime="{{$article->created_at->toIso8601String()}}">{{date('Y-m-d',strtotime($article->created_at))}}</time></small>
+                        <small>Views: {{$article->click}}</small>
+                        <small class="back" onclick="history.back()">Back</small>
+                    </div>
                     <div class="desc">Summary: {{$article->description}}</div>
                     <article>{!!$article->content!!}</article>
                     <div class="wraing">

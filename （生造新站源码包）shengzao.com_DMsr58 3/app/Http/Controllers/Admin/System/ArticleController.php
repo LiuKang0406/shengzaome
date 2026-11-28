@@ -630,6 +630,21 @@ EOF;
             return ['state' => '0', 'info' => '创建失败，标题必须填写'];
         }
         $data['updated_at'] = date('Y-m-d H:i:s', time());
+
+        // 中文内容（标题/简介/关键词/正文及详情图片）有改动时，旧的英文副本 *_en 已过期：
+        // 清空对应字段，让前台回退到最新中文内容，再由页面的 Google Translate 自动翻译成英文
+        $oldRow = $article->newQuery()->where('id', $id)->first(['title', 'description', 'keywords', 'content']);
+        $oldRaw = $oldRow ? $oldRow->getAttributes() : [];
+        foreach (['title', 'description', 'keywords', 'content'] as $bilingualField) {
+            if (!array_key_exists($bilingualField, $data)) {
+                continue;
+            }
+            $oldValue = isset($oldRaw[$bilingualField]) ? (string) $oldRaw[$bilingualField] : '';
+            if ($oldValue !== (string) $data[$bilingualField]) {
+                $data[$bilingualField . '_en'] = '';
+            }
+        }
+
         $res = $article->where('id', $id)->update($data);
         if ($res) {
             if (isset($custom)) {

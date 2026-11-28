@@ -1,5 +1,5 @@
 # =====================================================================
-#  Hostinger Deployment .htaccess — 干净版
+#  Hostinger Deployment .htaccess — SEO & Security Enhanced
 #  项目解压到 public_html/ 根目录，index.php 为入口
 # =====================================================================
 
@@ -10,13 +10,28 @@
 
     RewriteEngine On
 
+    # ---------------- SEO: HTTPS + non-www 规范化 ----------------
+    # 强制 https + 去掉 www → https://shengzaome.com/...
+    RewriteCond %{HTTPS} !=on  [OR]
+    RewriteCond %{HTTP_HOST} ^www\.(.+)$  [NC]
+    RewriteRule ^ https://shengzaome.com%{REQUEST_URI}  [R=301,L]
+
+    # ---------------- SEO: 旧域名 301 迁移 ----------------
+    # 如有旧域名访问过来，永久重定向到新域名
+    RewriteCond %{HTTP_HOST} 92526\.cn   [OR]
+    RewriteCond %{HTTP_HOST} .*92526\.cn  [OR]
+    RewriteCond %{HTTP_HOST} shengzao\.com
+    RewriteRule ^ https://shengzaome.com%{REQUEST_URI}  [R=301,L]
+
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
 
-    # 静态资源已在 public/ 子目录，模板里路径写的是 /Static /Uploads /video-files /Plugins
-    # 这里把它们重写到 public/ 子目录，但只在根目录没有的情况下才重写
-    # （真实文件优先，避免重入）
+    # ---------------- SEO: 去除 /index.php ----------------
+    RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\ /index\.php/  [NC]
+    RewriteRule ^index\.php/(.*)$ /$1  [R=301,L,NC]
+
+    # 静态资源重写
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteRule ^(Uploads/.*)$ public/$1 [L]
@@ -34,13 +49,42 @@
     RewriteRule ^(favicon\.ico|robots\.txt|sitemap\.html|sitemap\.txt)$ public/$1 [L]
 
     # 所有其他请求 → Laravel 入口
-    # （根目录真实文件/dir 不重写，直接放行）
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteRule ^ index.php [L]
 </IfModule>
 
+# ---------------- Security Headers ----------------
+<IfModule mod_headers.c>
+    # 防止 MIME 嗅探
+    Header set X-Content-Type-Options "nosniff"
+
+    # 防点击劫持
+    Header set X-Frame-Options "SAMEORIGIN"
+
+    # 推荐的 Referrer 策略
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+
+    # HTTPS HSTS（Hostinger 如已在面板开启则忽略此行）
+    # Header set Strict-Transport-Security "max-age=31536000; includeSubDomains" env=HTTPS
+</IfModule>
+
+# ---------------- SEO: 静态缓存 ----------------
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/jpeg        "access plus 30 days"
+    ExpiresByType image/png         "access plus 30 days"
+    ExpiresByType image/gif         "access plus 30 days"
+    ExpiresByType image/svg+xml     "access plus 30 days"
+    ExpiresByType image/webp        "access plus 30 days"
+    ExpiresByType text/css          "access plus 7 days"
+    ExpiresByType application/javascript "access plus 7 days"
+    ExpiresByType text/html         "access plus 1 hour"
+    ExpiresByType application/xml   "access plus 1 hour"
+    ExpiresByType text/xml          "access plus 1 hour"
+    ExpiresByType text/plain        "access plus 1 hour"
+</IfModule>
+
 # 注：不要加拦截 vendor/app/bootstrap 的安全规则！
 # mod_rewrite 会把 PHP require() 内部调用当成 HTTP 请求拦截
 # 导致 Fatal error / 500 / "PHP re-entry" 报错
-# 真实文件的安全性由 index.php + Laravel 内部安全机制保证
