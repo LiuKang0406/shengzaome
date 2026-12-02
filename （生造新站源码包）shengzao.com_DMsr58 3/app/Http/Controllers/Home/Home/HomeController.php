@@ -23,4 +23,10 @@ class HomeController extends CommonController
         }
     }
 
+    // 表单提交成功页（Google Ads 转化统计用）
+    public function thankYou()
+    {
+        return view('Home/thank-you');
+    }
+
 }

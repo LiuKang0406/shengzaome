@@ -2172,3 +2172,28 @@ ol.bread-crumb li.active {
   z-index: 999;
   border-radius: 50%;
 }
+
+/* 说明书 PDF 上传按钮 */
+.btnPdfUpload {
+  margin-left: 10px;
+  padding: 0 16px;
+  height: 36px;
+  border: none;
+  background-color: #004da0;
+  color: #fff;
+  font-size: 13px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btnPdfUpload:hover {
+  background-color: #003a7a;
+}
+.pdfUploadTip {
+  margin-left: 10px;
+  font-size: 12px;
+  color: #2e7d32;
+  max-width: 360px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

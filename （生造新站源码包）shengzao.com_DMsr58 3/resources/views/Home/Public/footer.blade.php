@@ -60,10 +60,10 @@
             <dd>Call</dd>
         </dl>
     </a>
-    <a href="javascript:void(0);" class="copy-wechat" data-wechat="{{ $company->company_tel }}">
+    <a href="https://wa.me/{{ $company->whatsapp_number ?? '8618103718582' }}" target="_blank" rel="noopener">
         <dl>
-            <dt><img src="/Static/Home/svgs/wechat.svg" alt=""></dt>
-            <dd>WeChat</dd>
+            <dt><img src="/Static/Plugins/kefu/wa.svg" alt=""></dt>
+            <dd>WhatsApp</dd>
         </dl>
     </a>
     <a href="/message">
@@ -72,7 +72,15 @@
             <dd>Message</dd>
         </dl>
     </a>
-    <a href="https://shszjd.m.en.alibaba.com" target="_blank">
+    @php
+        $alibabaUrl = trim((string) ($company->company_taobao ?? ''));
+        if ($alibabaUrl === '') {
+            $alibabaUrl = 'https://shszjd.m.en.alibaba.com';
+        } elseif (!preg_match('#^https?://#i', $alibabaUrl)) {
+            $alibabaUrl = 'https://' . $alibabaUrl;
+        }
+    @endphp
+    <a href="{{ $alibabaUrl }}" target="_blank">
         <dl>
             <dt><img src="/Static/Home/imgs/alibaba.png" alt=""></dt>
             <dd>Alibaba</dd>

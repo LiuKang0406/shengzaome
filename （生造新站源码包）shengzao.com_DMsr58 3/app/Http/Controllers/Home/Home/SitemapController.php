@@ -49,7 +49,7 @@ class SitemapController
         foreach ($articles as $art) {
             if (!$art->article_column) continue;
             $urls[] = [
-                'loc'        => $base . '/' . ltrim($art->article_column->controller, '/') . '/' . $art->id . '.html',
+                'loc'        => $base . '/' . ltrim($art->article_column->controller, '/') . '/' . ($art->slug ?: $art->id) . '.html',
                 'lastmod'    => $art->updated_at ? $art->updated_at->format('Y-m-d') : $art->created_at->format('Y-m-d'),
                 'changefreq' => 'monthly',
                 'priority'   => '0.6',
@@ -107,7 +107,7 @@ class SitemapController
             }
             if ($src === '') continue;
 
-            $loc = $base . '/' . ltrim($art->article_column->controller, '/') . '/' . $art->id . '.html';
+            $loc = $base . '/' . ltrim($art->article_column->controller, '/') . '/' . ($art->slug ?: $art->id) . '.html';
             $thumb = !empty($art->litpic) ? $base . '/' . ltrim($art->litpic, '/') : $base . '/Static/Home/imgs/logo.png';
             $title = trim(strip_tags($art->title));
             $desc = mb_substr(trim(strip_tags($art->description ?: $art->title)), 0, 200);
@@ -166,7 +166,7 @@ class SitemapController
             ->orderBy('id', 'desc')->take(5000)->get();
         foreach ($articles as $art) {
             if (!$art->article_column) continue;
-            $lines[] = $base . '/' . ltrim($art->article_column->controller, '/') . '/' . $art->id . '.html';
+            $lines[] = $base . '/' . ltrim($art->article_column->controller, '/') . '/' . ($art->slug ?: $art->id) . '.html';
         }
 
         return Response::make(implode("\n", $lines) . "\n", 200, [

@@ -198,7 +198,8 @@ header .center .bohao img {
   align-items: center;
   justify-content: space-between;
 }
-.titleTool .left strong {
+.titleTool .left strong,
+.titleTool .left h1 {
   font-size: 14px;
   font-weight: 300;
   display: flex;
@@ -294,6 +295,8 @@ header .center .bohao img {
 .productsList .productsLi > a img {
   width: inherit;
   height: inherit;
+  object-fit: contain;
+  background-color: #fff;
 }
 .productsList .productsLi:nth-child(2n) {
   margin-right: 0;
@@ -314,12 +317,15 @@ header .center .bohao img {
 }
 .productsList .productsLi dt a {
   color: #333;
-  display: block;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
   font-size: 14px;
-  text-overflow: ellipsis;
+  line-height: 1.6;
   overflow: hidden;
-  white-space: nowrap;
+  white-space: normal;
   font-weight: bold;
+  min-height: 45px;
 }
 .productsList .productsLi dd {
   margin-top: 3vw;
@@ -490,6 +496,7 @@ header .center .bohao img {
   width: inherit;
   height: 25vw;
   display: block;
+  object-fit: cover;
 }
 .videoBox .videoLi a div {
   width: 100%;
@@ -548,6 +555,7 @@ header .center .bohao img {
   border-radius: 2vw 0 2vw 0;
   width: inherit;
   height: inherit;
+  object-fit: cover;
 }
 .newsBox .newsLi dl {
   flex: 1;
@@ -744,12 +752,14 @@ footer .footerBottom {
   display: flex;
   background-color: #fff;
   margin-bottom: 3vw;
+  overflow: hidden;
 }
 .container .listArtilcle .listArtilcleLi > a {
   width: 27vw;
   height: 27vw;
   margin-right: 3vw;
   display: flex;
+  flex-shrink: 0;
 }
 .container .listArtilcle .listArtilcleLi > a img {
   border-radius: 2vw 0 2vw 0;
@@ -758,16 +768,19 @@ footer .footerBottom {
 }
 .container .listArtilcle .listArtilcleLi dl {
   flex: 1;
+  min-width: 0;
+  overflow: hidden;
 }
 .container .listArtilcle .listArtilcleLi dl dt {
   margin-bottom: 1vw;
 }
 .container .listArtilcle .listArtilcleLi dl dt a {
-  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
   overflow: hidden;
-  white-space: nowrap;
-  display: block;
-  max-width: 50vw;
+  word-break: break-word;
+  line-height: 1.4;
   color: #333;
   font-size: 16px;
   font-weight: bold;
@@ -825,16 +838,18 @@ footer .footerBottom {
   margin-right: 3vw;
   margin-bottom: 3vw;
 }
-.listImages .listImagesLi > a {
+.listImages .listImagesLi > a:not(.cardQuote) {
   width: 45.5vw;
   height: 45.5vw;
   display: flex;
   align-items: center;
   justify-content: center;
 }
-.listImages .listImagesLi > a img {
+.listImages .listImagesLi > a:not(.cardQuote) img {
   width: inherit;
   height: inherit;
+  object-fit: contain;
+  background-color: #fff;
 }
 .listImages .listImagesLi:nth-child(2n) {
   margin-right: 0;
@@ -855,11 +870,13 @@ footer .footerBottom {
 }
 .listImages .listImagesLi dt a {
   color: #333;
-  display: block;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  height: 3em;
+  line-height: 1.5;
   font-size: 14px;
-  text-overflow: ellipsis;
   overflow: hidden;
-  white-space: nowrap;
   font-weight: bold;
 }
 .listImages .listImagesLi dd {
@@ -924,15 +941,16 @@ footer .footerBottom {
   margin: 3vw;
   background-color: #fff;
 }
-.articleArticle h3,
-.articleArticle h1.articleTitle {
-  line-height: 1.8;
-  font-size: 20px;
-  font-weight: bold;
-  color: #333;
+.articleArticle h1,
+.articleArticle h3 {
+  line-height: 1.5;
+  font-size: 24px;
+  font-weight: 700;
+  color: #1a1a1a;
   display: flex;
   align-items: center;
   justify-content: center;
+  text-align: center;
   margin-bottom: 3vw;
 }
 .articleArticle article p,
@@ -1224,4 +1242,508 @@ footer .footerBottom {
   margin: 0 auto;
   overflow: hidden;
   display: block;
+}
+/* 询盘表单：首页 About 区与 /message 页共用 */
+.inquiryForm .formTitle {
+  font-size: 18px;
+  font-weight: bold;
+  color: #004da0;
+  margin: 0 0 3vw;
+}
+.inquiryForm .hpField {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+}
+.inquiryForm .formNote {
+  font-size: 12px;
+  color: #999;
+  line-height: 1.6;
+  margin: 2vw 0 0;
+}
+.inquiryForm .formTip {
+  display: none;
+  font-size: 14px;
+  line-height: 1.6;
+  padding: 3vw;
+  margin: 0 0 3vw;
+  border-left: 1vw solid #004da0;
+  background-color: #eaf2fb;
+  color: #004da0;
+}
+.inquiryForm .formTip.err {
+  border-left-color: #D9001B;
+  background-color: #fdecee;
+  color: #D9001B;
+}
+.inquiryForm button[disabled] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+/* 列表页询盘 CTA */
+.listCta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  background-color: #004da0;
+  padding: 4vw;
+  margin: 0 3vw 3vw;
+}
+.listCtaText strong {
+  display: block;
+  font-size: 17px;
+  color: #fff;
+  margin-bottom: 2vw;
+}
+.listCtaText span {
+  display: block;
+  font-size: 13px;
+  line-height: 1.7;
+  color: #dbe7f5;
+}
+.listCtaBtn {
+  width: 100%;
+  margin-top: 3vw;
+  padding: 3vw 0;
+  text-align: center;
+  background-color: #D9001B;
+  color: #fff;
+  font-size: 15px;
+  font-weight: bold;
+}
+.listImages .listImagesLi > .cardQuote {
+  display: block;
+  margin: 2vw 3vw 3vw;
+  text-align: center;
+  background-color: #D9001B;
+  color: #fff;
+  font-size: 12px;
+  line-height: 9.5vw;
+  height: 9.5vw;
+}
+/* 产品详情页销售化 */
+.salesActions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 3vw 0;
+}
+.salesActions a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 10vw;
+  padding: 0 4vw;
+  margin-right: 2vw;
+  font-size: 14px;
+  font-weight: bold;
+  color: #fff;
+}
+.salesActions .btnQuote {
+  background-color: #D9001B;
+}
+.salesActions .btnWa {
+  background-color: #25D366;
+}
+.salesActions span {
+  width: 100%;
+  margin-top: 2vw;
+  font-size: 12px;
+  color: #999;
+}
+.salesTrust {
+  display: flex;
+  flex-wrap: wrap;
+  border-top: 1px solid #eee;
+  border-bottom: 1px solid #eee;
+  padding: 3vw 0;
+  margin: 4vw 0;
+}
+.salesTrust span {
+  flex: 0 0 50%;
+  font-size: 13px;
+  font-weight: bold;
+  color: #004da0;
+  text-align: center;
+  padding: 2vw 0;
+}
+.inquiryBlock {
+  background-color: #fff;
+  padding: 4vw;
+  margin: 4vw 0;
+  border-top: 1vw solid #D9001B;
+  scroll-margin-top: 15vw;
+}
+.inquiryBlock h2 {
+  font-size: 20px;
+  color: #004da0;
+  margin: 0 0 2vw;
+}
+.inquiryBlock .inquirySub {
+  font-size: 13px;
+  color: #888;
+  line-height: 1.7;
+  margin: 0 0 3vw;
+}
+.inquiryBlock .formLi {
+  display: flex;
+  margin-bottom: 3vw;
+}
+.inquiryBlock .formLi input {
+  flex: 1;
+  height: 10vw;
+  border: 1px solid #ddd;
+  padding: 0 3vw;
+  font-size: 14px;
+  outline: none;
+}
+.inquiryBlock .formLi textarea {
+  flex: 1;
+  min-height: 25vw;
+  border: 1px solid #ddd;
+  padding: 3vw;
+  font-size: 14px;
+  font-family: Arial, Helvetica, sans-serif;
+  outline: none;
+}
+.inquiryBlock .formLi button {
+  flex: 1;
+  height: 10vw;
+  background-color: #004da0;
+  color: #fff;
+  border: none;
+  font-size: 15px;
+}
+.inquiryBlock .mr20px {
+  margin-right: 2vw;
+}
+.relatedBlock {
+  margin: 5vw 0 3vw;
+}
+.relatedBlock h2 {
+  font-size: 20px;
+  color: #004da0;
+  margin: 0 0 3vw;
+}
+.relatedList {
+  display: flex;
+  flex-wrap: wrap;
+}
+.relatedLi {
+  width: 48%;
+  margin: 0 4vw 3vw 0;
+  background-color: #fff;
+  padding: 2vw;
+}
+.relatedLi:nth-child(2n) {
+  margin-right: 0;
+}
+.relatedImg {
+  height: 30vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.relatedImg img {
+  max-width: 100%;
+  max-height: 100%;
+}
+.relatedLi strong {
+  display: block;
+  height: 11vw;
+  margin-top: 2vw;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #333;
+  overflow: hidden;
+}
+.relatedLi em {
+  display: block;
+  margin-top: 1vw;
+  font-size: 12px;
+  font-style: normal;
+  color: #D9001B;
+}
+/* 商品参数表（有值时展示） */
+.paramBlock {
+  margin: 3vw 0 0;
+}
+.paramBlock h2 {
+  font-size: 17px;
+  color: #004da0;
+  border-left: 1vw solid #D9001B;
+  padding-left: 3vw;
+  margin: 0 0 3vw;
+}
+.paramTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.paramTable th {
+  width: 30%;
+  text-align: left;
+  vertical-align: top;
+  font-weight: bold;
+  color: #333;
+  background-color: #f5f7fa;
+  padding: 2.5vw 3vw;
+  border: 1px solid #e6e6e6;
+}
+.paramTable td {
+  padding: 2.5vw 3vw;
+  border: 1px solid #e6e6e6;
+  color: #666;
+  line-height: 1.7;
+}
+/* 说明书下载 */
+.manualDownload {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 3vw 0 0;
+  padding: 3vw;
+  background-color: #f5f7fa;
+  border-left: 1vw solid #D9001B;
+}
+.manualType {
+  width: 12vw;
+  height: 14vw;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #D9001B;
+  color: #fff;
+  font-weight: bold;
+  font-size: 12px;
+  margin-right: 3vw;
+}
+.manualMeta {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.manualMeta strong {
+  font-size: 14px;
+  color: #333;
+  margin-bottom: 1vw;
+  line-height: 1.5;
+}
+.manualMeta small {
+  font-size: 12px;
+  color: #888;
+}
+.manualBtn {
+  width: 100%;
+  margin-top: 3vw;
+  text-align: center;
+  background-color: #004da0;
+  color: #fff;
+  font-weight: bold;
+  font-size: 14px;
+  padding: 3vw 0;
+}
+.manualHelp {
+  margin: 3vw 0;
+  padding: 3vw;
+  background-color: #fff;
+}
+.manualHelp strong {
+  font-size: 15px;
+  color: #004da0;
+}
+.manualHelp p {
+  font-size: 13px;
+  color: #666;
+  margin: 2vw 0 3vw;
+  line-height: 1.6;
+}
+.manualHelpLinks {
+  display: flex;
+}
+.manualHelpLinks a {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 9vw;
+  color: #fff;
+  font-weight: bold;
+  font-size: 13px;
+  margin-right: 2vw;
+}
+.manualHelpLinks a:last-child {
+  margin-right: 0;
+}
+.manualHelpLinks .manualWa {
+  background-color: #25D366;
+}
+.manualHelpLinks .manualQuote {
+  background-color: #D9001B;
+}
+/* 说明书 ↔ 产品关联 */
+.relatedManuals {
+  margin: 3vw 0;
+}
+.relatedManuals h2,
+.relatedProducts h2 {
+  font-size: 16px;
+  color: #004da0;
+  border-left: 1vw solid #D9001B;
+  padding-left: 2vw;
+  margin-bottom: 2vw;
+}
+.relatedManuals ul {
+  background-color: #fff;
+  border: 1px solid #eee;
+}
+.relatedManuals li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 3vw;
+  border-bottom: 1px solid #f2f2f2;
+}
+.relatedManuals li:last-child {
+  border-bottom: none;
+}
+.relatedManuals .mName {
+  flex: 1;
+  margin-right: 2vw;
+  font-size: 13px;
+  color: #333;
+  line-height: 1.5;
+}
+.relatedManuals .mBtn {
+  height: 8vw;
+  padding: 0 3vw;
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  background-color: #004da0;
+  color: #fff;
+  font-size: 12px;
+  font-weight: bold;
+}
+.manualModels {
+  margin: 3vw 0 0;
+  font-size: 13px;
+  color: #666;
+}
+.manualModels strong {
+  margin-left: 1vw;
+  color: #004da0;
+}
+.relatedProducts {
+  margin: 3vw 0;
+}
+.rpList {
+  display: flex;
+  flex-wrap: wrap;
+}
+.rpItem {
+  width: 48%;
+  margin: 0 4% 3vw 0;
+  padding: 2vw;
+  background-color: #fff;
+  border: 1px solid #eee;
+  text-align: center;
+}
+.rpItem:nth-child(2n) {
+  margin-right: 0;
+}
+.rpItem img {
+  width: 100%;
+  height: 30vw;
+  object-fit: contain;
+  margin-bottom: 1vw;
+}
+.rpItem span {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font-size: 12px;
+  color: #333;
+  line-height: 1.5;
+}
+/* 表单提交成功页 */
+.thankYou {
+  margin: 3vw;
+}
+.tyBox {
+  padding: 8vw 4vw;
+  background-color: #fff;
+}
+.tyIcon {
+  width: 16vw;
+  height: 16vw;
+  line-height: 16vw;
+  margin: 0 auto 4vw;
+  border-radius: 50%;
+  background-color: #25D366;
+  color: #fff;
+  font-size: 9vw;
+  text-align: center;
+}
+.tyBox h1 {
+  font-size: 24px;
+  color: #004da0;
+  margin-bottom: 3vw;
+  text-align: center;
+}
+.tyMsg {
+  font-size: 14px;
+  color: #333;
+  line-height: 1.6;
+  margin-bottom: 2vw;
+  text-align: center;
+}
+.tyHint {
+  font-size: 12px;
+  color: #888;
+  margin-bottom: 5vw;
+  text-align: center;
+}
+.tyLinks {
+  display: flex;
+  flex-direction: column;
+}
+.tyLinks a {
+  width: 100%;
+  height: 10vw;
+  margin-bottom: 3vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 14px;
+  font-weight: bold;
+}
+.tyLinks .tyWa {
+  background-color: #25D366;
+}
+.tyLinks .tyHome {
+  background-color: #004da0;
+}
+.tyNext {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 4vw;
+  padding-top: 4vw;
+  border-top: 1px solid #eee;
+}
+.tyNext li {
+  margin: 0 3vw 2vw;
+}
+.tyNext a {
+  font-size: 12px;
+  color: #666;
 }

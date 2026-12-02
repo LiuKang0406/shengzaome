@@ -16,7 +16,6 @@
 
 <body>
     @include('Home.Public.header')
-    @include('Home.Public.banner')
 
     <div class="container">
         <div class="row">

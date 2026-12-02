@@ -16,6 +16,7 @@ Route::group(array('prefix' => 'system', 'namespace' => 'Admin\System',"middlewa
 
 
     Route::post('uploadvideo',                   'UploadvideoController@create')->name('uploadvideo.create'); # Rich text editor image upload
+    Route::post('uploadpdf',                     'UploadpdfController@create')->name('uploadpdf.create'); # 说明书 PDF 上传
 
     # System Admin --------------------------------------------------------------------------------
     Route::get('admin',                          'AdminController@index')->name('admin.index');

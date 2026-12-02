@@ -1,6 +1,6 @@
 @php
     $baseUrl = rtrim(config('app.url', 'https://shengzaome.com'), '/');
-    $siteName = $webset->web_title ?? 'Shengzaome';
+    $siteName = $seo_site_name ?? ($webset->web_title ?? 'Shengzaome');
     $siteDescription = $webset->web_description ?? '';
     $fullTitle = ($seo_title ?? '') ? ($seo_title . ' | ' . $siteName) : ($siteName . ' | ' . ($webset->web_keywords ?? ''));
     $canonical = $seo_canonical ?? ($baseUrl . request()->getPathInfo());

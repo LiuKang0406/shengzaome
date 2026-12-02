@@ -45,11 +45,20 @@ class MessageController extends CommonController
           
             if($data['key']!=null){
                 $paginate_parm['key']=$data['key'];
+                $key=$data['key'];
+                $like='%'.$key.'%';
                 $list=$message->orderBy('id','desc')
                 ->where($where)
-                ->where('name','like','%'.$data['key'].'%')
-                ->orWhere('tel','like','%'.$data['key'].'%')
-                ->orWhere('title','like','%'.$data['key'].'%')
+                ->where(function($query) use ($like){
+                    $query->where('name','like',$like)
+                          ->orWhere('tel','like',$like)
+                          ->orWhere('email','like',$like)
+                          ->orWhere('company','like',$like)
+                          ->orWhere('product','like',$like)
+                          ->orWhere('country','like',$like)
+                          ->orWhere('title','like',$like)
+                          ->orWhere('content','like',$like);
+                })
                 ->paginate(10);
             }else{
                 $list=$message->orderBy('id','desc')

@@ -23,8 +23,8 @@
                 <a class="button-gery button-2x ml-10" title="全部留言" href="{{route('message.index')}}"><i class="fa fa-navicon"></i></a>
             </form>
         </div>
-        <div class="mb-10">
-            <table class="table table-fixed">
+        <div class="mb-10" style="overflow-x: auto;">
+            <table class="table table-fixed" style="min-width: 1720px;">
                 <tbody>
                     <tr>
                         <th width="40" class="th40px">
@@ -34,15 +34,21 @@
                                 </label>
                             </div>
                         </th>
-                        <th width="60">ID</th>
-                        <th width="100">姓名</th>
-                        <th width="120">手机号码</th>
-                        <th>标题</th>
-                        <th width="140">IP</th>
-                        <th width="105">查阅状态</th>
-                        <th>跟进信息</th>
-                        <th>日期</th>
-                        <th>操作</th>
+                        <th width="55">ID</th>
+                        <th width="90">姓名</th>
+                        <th width="170">邮箱</th>
+                        <th width="125">电话/WhatsApp</th>
+                        <th width="80">国家</th>
+                        <th width="140">公司</th>
+                        <th width="120">型号</th>
+                        <th width="70">数量</th>
+                        <th width="90">标题</th>
+                        <th width="200">来源页</th>
+                        <th width="120">IP</th>
+                        <th width="80">查阅状态</th>
+                        <th width="120">跟进信息</th>
+                        <th width="140">日期</th>
+                        <th width="70">操作</th>
                     </tr>
                     @if($list->total()!=0)
                         @foreach ($list as $item)
@@ -56,8 +62,22 @@
                             </td>
                             <td>{{$item->id}}</td>
                             <td>{{$item->name==''?'游客':$item->name}}</td>
+                            <td>
+                                @if($item->email)
+                                    <a href="mailto:{{ $item->email }}" title="{{ $item->email }}">{{ $item->email }}</a>
+                                @endif
+                            </td>
                             <td>{{$item->tel}}</td>
+                            <td>{{$item->country}}</td>
+                            <td title="{{$item->company}}">{{$item->company}}</td>
+                            <td title="{{$item->product}}">{{$item->product}}</td>
+                            <td>{{$item->quantity}}</td>
                             <td>{{$item->title}}</td>
+                            <td>
+                                @if($item->source_url)
+                                    <a href="{{$item->source_url}}" target="_blank" rel="noopener" title="{{$item->source_url}}">{{$item->source_url}}</a>
+                                @endif
+                            </td>
                             <td>{{$item->ip}}</td>
                             <td>
                                 @if($item->read_state==0)
@@ -84,7 +104,7 @@
                         @endforeach
                     @else
                     <tr>
-                        <td colspan="10">
+                        <td colspan="16">
                             <div class="nodata">
                                 很抱歉，目前暂无数据！
                             </div>
@@ -167,8 +187,28 @@
                                     <td>${json.name==null?'':json.name}</td>
                                 </tr>
                                 <tr>
-                                    <td  style="background:#f2f2f2">手机号码</td>
+                                    <td  style="background:#f2f2f2">邮箱</td>
+                                    <td>${json.email==null?'':json.email}</td>
+                                </tr>
+                                <tr>
+                                    <td  style="background:#f2f2f2">电话/WhatsApp</td>
                                     <td>${json.tel==null?'':json.tel}</td>
+                                </tr>
+                                <tr>
+                                    <td  style="background:#f2f2f2">国家</td>
+                                    <td>${json.country==null?'':json.country}</td>
+                                </tr>
+                                <tr>
+                                    <td  style="background:#f2f2f2">公司</td>
+                                    <td>${json.company==null?'':json.company}</td>
+                                </tr>
+                                <tr>
+                                    <td  style="background:#f2f2f2">型号</td>
+                                    <td>${json.product==null?'':json.product}</td>
+                                </tr>
+                                <tr>
+                                    <td  style="background:#f2f2f2">数量</td>
+                                    <td>${json.quantity==null?'':json.quantity}</td>
                                 </tr>
                                 <tr>
                                     <td  style="background:#f2f2f2">标题</td>
@@ -177,6 +217,10 @@
                                 <tr>
                                     <td  style="background:#f2f2f2">内容</td>
                                     <td>${json.content==null?'':json.content}</td>
+                                </tr>
+                                <tr>
+                                    <td  style="background:#f2f2f2">来源页</td>
+                                    <td>${json.source_url?'<a href="'+json.source_url+'" target="_blank" rel="noopener">'+json.source_url+'</a>':''}</td>
                                 </tr>
                                 <tr>
                                     <td  style="background:#f2f2f2">IP</td>

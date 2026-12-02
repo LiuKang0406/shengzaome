@@ -133,4 +133,21 @@ return [
 
     'log_channel' => env('MAIL_LOG_CHANNEL'),
 
+    /*
+    |--------------------------------------------------------------------------
+    | 询盘相关配置
+    |--------------------------------------------------------------------------
+    |
+    | inquiry_to       —— 新询盘通知的收件邮箱（销售）
+    | inquiry_whatsapp —— 自动回复中的 WhatsApp 号码（wa.me 格式）
+    | inquiry_tel      —— 自动回复中展示的电话
+    |
+    */
+
+    'inquiry_to' => env('INQUIRY_TO_ADDRESS', 'kevinliu@shengzaome.com'),
+
+    'inquiry_whatsapp' => env('INQUIRY_WHATSAPP', '8618103718582'),
+
+    'inquiry_tel' => env('INQUIRY_TEL', '+86 181 0371 8582'),
+
 ];

@@ -41,7 +41,14 @@
                         <div class="input-row ">
                             <label>
                                 <span class="span-input-title"><small class="required">*</small>文档标题</span>
-                                <input type="text" class="input" placeholder="请输入" name="title" maxlength="60">
+                                <input type="text" class="input" placeholder="请输入" name="title" maxlength="120">
+                            </label>
+                        </div>
+
+                        <div class="input-row ">
+                            <label>
+                                <span class="span-input-title">URL Slug</span>
+                                <input type="text" class="input" placeholder="如 sz-1800-cold-welding-machine（留空则用 ID 链接）" name="slug" maxlength="170">
                             </label>
                         </div>
 
@@ -54,7 +61,7 @@
                         <div class="input-row ">
                             <label>
                                 <span class="span-input-title">摘要</span>
-                                <textarea class="textarea" placeholder="请输入" name="description" maxlength="255"></textarea>
+                                <textarea class="textarea" placeholder="请输入" name="description" maxlength="765"></textarea>
                             </label>
                         </div>
 

@@ -59,7 +59,6 @@
 
 <body>
     @include('Home.Public.header')
-    @include('Home.Public.banner')
 
     <div class="container">
         <div class="row">
@@ -92,12 +91,12 @@
                     @endif
 
                     @php
-                        $waNumber = $company->whatsapp_number ?? '8617600380406';
+                        $waNumber = $company->whatsapp_number ?? '8618103718582';
                         $waText = rawurlencode('Inquiry Source: ' . url()->current());
                     @endphp
                     <div class="zxLink">
                         <a href="https://wa.me/{{ $waNumber }}?text={{ $waText }}" target="_blank" rel="noopener">Contact Us</a>
-                        <a class="msgLink" href="/message" target="_blank">Leave a Message</a>
+                        <a class="msgLink" href="/message?model={{ urlencode($article->conf_data['arccfg_xinghao'] ?? '') }}" target="_blank">Leave a Message</a>
                         <p>24/7 Free Hotline {{$company->company_400}}</p>
                     </div>
                 </div>

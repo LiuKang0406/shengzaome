@@ -5,9 +5,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
     @php
-        $seo_title = '';
-        $seo_keywords = $webset->web_keywords ?? '';
-        $seo_description = $webset->web_description ?? '';
+        $seo_title = 'Welding Equipment Manufacturer | Cold Welders & Spot Welders';
+        $seo_site_name = 'Shengzao';
+        $seo_keywords = 'welding equipment manufacturer, cold welding machine manufacturer, spot welder supplier, cold welder, laser welding machine, welding equipment supplier China';
+        $seo_description = 'Shengzao is a welding equipment manufacturer in China since 2007, supplying cold welders, spot welders and laser welding machines at factory prices.';
         $seo_type = 'website';
     @endphp
     @include('Home.Public.seo-head')
@@ -21,7 +22,7 @@
         <div class="swiper-wrapper swiper-wrapper-banner">
             @foreach ($picture::banner($position = 'bannerpc', $row = '6',$sort='sort',$desc='asc') as $item)
             <div class="swiper-slide bannerLink" data-url="{{$item->link ?? '/'}}">
-                <img src="{{$item->litpic}}" alt="">
+                <img src="{{$item->litpic}}" alt="{{ !empty($item->title) ? $item->title : 'Welding equipment manufacturer - Shengzao' }}">
             </div>
             @endforeach
         </div>
@@ -34,7 +35,7 @@
         <div class="swiper-wrapper swiper-wrapper-banner-mob">
             @foreach ($picture::banner($position = 'bannermob', $row = '6',$sort='sort',$desc='asc') as $item)
             <div class="swiper-slide bannerLink" data-url="{{$item->link ?? '/'}}">
-                <img src="{{$item->litpic}}" alt="">
+                <img src="{{$item->litpic}}" alt="{{ !empty($item->title) ? $item->title : 'Welding equipment manufacturer - Shengzao' }}">
             </div>
             @endforeach
         </div>
@@ -84,9 +85,6 @@
                 </a>
                 <dl>
                     <dt><a href="{{ $item->arcurl }}">{{ $item->title }}</a></dt>
-                    <dd>Series: <a
-                            href="/{{ $item->article_column->controller }}">{{ $item->article_column->type_name }}</a>
-                    </dd>
                     <dd>Model: {{$item->conf_data['arccfg_xinghao'] ?? '-' }}</dd>
                 </dl>
             </div>
@@ -212,8 +210,7 @@
     
      <div class="titleTool mrt0">
         <div class="left">
-            <strong>ABOUT US</strong>
-            <p>About Us</p>
+            <h1>Welding Equipment Manufacturer in China</h1>
         </div>
         <div class="right">
             <a href="/about">
@@ -229,18 +226,7 @@
                 <dt>{{ $company->company_name }}</dt>
                 <dd>{!! $company->content !!}</dd>
             </dl>
-            <form id="myForm" action="">
-                <div class="formLi">
-                    <input type="text" id="name" placeholder="Your Name" class="mr20px" maxlength="10">
-                    <input type="text" id="tel" placeholder="Phone" maxlength="11">
-                </div>
-                <div class="formLi">
-                    <textarea id="content" placeholder="Message" maxlength="255"></textarea>
-                </div>
-                <div class="formLi">
-                    <button id="submitBtn">Submit</button>
-                </div>
-            </form>
+            @include('Home.Public.inquiry-form')
         </div>
         <div class="right">
             <img src="/Static/Home/imgs/about.jpg" class="aboutImg">
@@ -433,60 +419,6 @@
                 delay: 3000,
                 disableOnInteraction: false,
             },
-        });
-
-        var csrfToken = '{{ csrf_token() }}';
-        $(document).ready(function() {
-            $('#submitBtn').click(function(e) {
-                e.preventDefault();
-
-                var name = $('#name').val();
-                var tel = $('#tel').val();
-                var content = $('#content').val();
-
-                if (name === '') {
-                    alert('Please enter your name');
-                    return;
-                }
-                // 支持国际手机号：+、-、空格、6-20 位
-                var telPattern = /^[0-9+\-\s]{6,20}$/;
-                if (tel.trim() !== '' && !tel.match(telPattern)) {
-                    alert('Please enter a valid phone number');
-                    return;
-                }
-                $.ajax({
-                    type: 'POST',
-                    url: "{{ route('idxmessage.create') }}",
-                    headers: {
-                        'X-CSRF-TOKEN': csrfToken
-                    },
-                    data: {
-                        name: name,
-                        tel: tel,
-                        content: content
-                    },
-                    success: function(response) {
-                        $('#name').val('');
-                        $('#tel').val('');
-                        $('#content').val('');
-                        alert(response.message || 'Submitted successfully');
-                    },
-                    error: function(xhr) {
-                        var msg = 'Submission failed. Please try again.';
-                        if (xhr.responseJSON && xhr.responseJSON.errors) {
-                            // 显示第一个验证错误
-                            var errors = xhr.responseJSON.errors;
-                            var firstKey = Object.keys(errors)[0];
-                            if (firstKey && errors[firstKey].length) {
-                                msg = errors[firstKey][0];
-                            }
-                        } else if (xhr.responseJSON && xhr.responseJSON.message) {
-                            msg = xhr.responseJSON.message;
-                        }
-                        alert(msg);
-                    }
-                });
-            });
         });
     </script>
 </body>

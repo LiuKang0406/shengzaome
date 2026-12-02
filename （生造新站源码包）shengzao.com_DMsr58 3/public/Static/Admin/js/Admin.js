@@ -396,4 +396,48 @@ var isUrl = function (str) {
     return v.test(str);
 }
 
+// Manual PDF 字段：点击按钮选择 PDF，上传成功后自动回填链接
+$(document).on('click', '.btnPdfUpload', function () {
+    var inputId = $(this).data('input');
+    var $tip = $(this).next('.pdfUploadTip');
+    var input = document.createElement('input');
+    input.setAttribute('type', 'file');
+    input.setAttribute('accept', 'application/pdf');
+    input.onchange = function () {
+        var file = this.files[0];
+        if (!file) {
+            return;
+        }
+        if ((file.name.split('.').pop() || '').toLowerCase() !== 'pdf') {
+            $tip.text('只支持 PDF 文件').css('color', '#D9001B');
+            return;
+        }
+        var formData = new FormData();
+        formData.set('file', file);
+        $tip.text('上传中...').css('color', '#666');
+        $.fn.lodingtip(true);
+        $.ajax({
+            url: pdfurl,
+            type: 'POST',
+            data: formData,
+            processData: false,
+            contentType: false,
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            },
+            success: function (response) {
+                $.fn.lodingtip(false);
+                $('#' + inputId).val(response.url);
+                $tip.text('已上传：' + response.url).css('color', '#2e7d32');
+            },
+            error: function (xhr) {
+                $.fn.lodingtip(false);
+                var msg = (xhr.responseJSON && xhr.responseJSON.error) ? xhr.responseJSON.error : '上传失败，请重试';
+                $tip.text(msg).css('color', '#D9001B');
+            }
+        });
+    };
+    input.click();
+});
+
 

@@ -28,6 +28,7 @@ class Article extends Model
         'cid',
         'title',
         'title_en',
+        'slug',
         'sort',
         'flag',
         'click',
@@ -73,7 +74,7 @@ class Article extends Model
             if(!file_exists(public_path($item->litpic)) || $item->litpic==''){
                 $item->litpic="/Static/Default/default.jpg";
             }
-            $item->arcurl = self::localePrefix() . '/' . $item->article_column->controller . '/' . $item->id.'.html';
+            $item->arcurl = self::localePrefix() . '/' . $item->article_column->controller . '/' . ($item->slug ?: $item->id).'.html';
         }
         return $list;
     }
@@ -92,7 +93,7 @@ class Article extends Model
 
         if($prevArticle){
             $label = 'Previous: ';
-            $html = "<li>" . $label . "<a href='" . $prefix . "/" . $prevArticle->article_column->controller . '/' . $prevArticle->id.'.html' . " '> ".$prevArticle->title." </a></li>";
+            $html = "<li>" . $label . "<a href='" . $prefix . "/" . $prevArticle->article_column->controller . '/' . ($prevArticle->slug ?: $prevArticle->id).'.html' . " '> ".$prevArticle->title." </a></li>";
         }else{
             $html ='';
         }
@@ -111,7 +112,7 @@ class Article extends Model
             ->first();
             if($nextArticle){
                 $label = 'Next: ';
-                $html = "<li>" . $label . "<a href='" . $prefix . "/" . $nextArticle->article_column->controller . '/' . $nextArticle->id.'.html' . " '> ".$nextArticle->title." </a></li>";
+                $html = "<li>" . $label . "<a href='" . $prefix . "/" . $nextArticle->article_column->controller . '/' . ($nextArticle->slug ?: $nextArticle->id).'.html' . " '> ".$nextArticle->title." </a></li>";
             }else{
                 $html ='';
             }
@@ -149,7 +150,7 @@ class Article extends Model
             if(!file_exists(public_path($item->litpic)) || $item->litpic==''){
                 $item->litpic="/Static/Default/default.jpg";
             }
-            $item->arcurl = self::localePrefix() . '/' . $item->article_column->controller . '/' . $item->id.'.html';
+            $item->arcurl = self::localePrefix() . '/' . $item->article_column->controller . '/' . ($item->slug ?: $item->id).'.html';
         }
         return $list_article;
     }
@@ -172,14 +173,19 @@ class Article extends Model
 
     # 获取文章
     public function article($aid){
-        $article =$this->where('id',$aid)
-        ->with('articlemfids')
-        ->where(
+        $query = $this->with('articlemfids')->where(
             [
                 ['state', '1'],
                 ['is_delete', '1']
             ]
-        )->first();
+        );
+        // 数字按 ID 查，其余按 URL Slug 查
+        if (is_numeric($aid)) {
+            $query->where('id', $aid);
+        } else {
+            $query->where('slug', $aid);
+        }
+        $article = $query->first();
         if($article){
             return $article;
         }else{
@@ -199,7 +205,7 @@ class Article extends Model
         ->get();
 
         foreach ($list as $item) {
-            $item->arcurl = self::localePrefix() . '/' . $item->article_column->controller . '/' . $item->id.'.html';
+            $item->arcurl = self::localePrefix() . '/' . $item->article_column->controller . '/' . ($item->slug ?: $item->id).'.html';
         }
         return $list;
     }
@@ -208,6 +214,70 @@ class Article extends Model
     public function article_column()
     {
         return $this->hasOne('App\Models\Column', 'id', 'cid'); //id:为被关联模型的自增ID字段  iid:为本模型的关联字段
+    }
+
+    /**
+     * 按产品型号取对应说明书（说明书 arccfg_models 字段，多个型号用逗号分隔）
+     */
+    public static function manualsForModel($model)
+    {
+        $model = strtoupper(str_replace(' ', '', trim((string) $model)));
+        if ($model === '') {
+            return collect();
+        }
+        $aids = \Illuminate\Support\Facades\DB::table('cms_article_mfids')
+            ->where('conf_name', 'arccfg_models')
+            ->whereRaw("FIND_IN_SET(?, REPLACE(UPPER(conf_value), ' ', ''))", [$model])
+            ->pluck('aid')->all();
+        if (empty($aids)) {
+            return collect();
+        }
+        return self::whereIn('id', $aids)
+            ->where('state', '1')
+            ->where('is_delete', '1')
+            ->get()
+            ->each(function ($item) {
+                $item->arcurl = self::localePrefix() . '/' . $item->article_column->controller . '/' . ($item->slug ?: $item->id) . '.html';
+            });
+    }
+
+    /**
+     * 按说明书的适用型号取对应产品（与产品 arccfg_xinghao 匹配）
+     */
+    public static function productsByModels($models)
+    {
+        $list = array_values(array_filter(array_map(function ($m) {
+            return strtoupper(str_replace(' ', '', trim($m)));
+        }, explode(',', (string) $models))));
+        if (empty($list)) {
+            return collect();
+        }
+
+        $productCids = \App\Models\Column::where('template_article', 'image-article')->pluck('id')->all();
+        if (empty($productCids)) {
+            return collect();
+        }
+
+        $aids = \Illuminate\Support\Facades\DB::table('cms_article_mfids as m')
+            ->join('cms_article as a', 'a.id', '=', 'm.aid')
+            ->where('m.conf_name', 'arccfg_xinghao')
+            ->whereIn('a.cid', $productCids)
+            ->where(function ($q) use ($list) {
+                foreach ($list as $model) {
+                    $q->orWhereRaw("UPPER(REPLACE(TRIM(m.conf_value), ' ', '')) = ?", [$model]);
+                }
+            })
+            ->pluck('m.aid')->all();
+        if (empty($aids)) {
+            return collect();
+        }
+        return self::whereIn('id', $aids)
+            ->where('state', '1')
+            ->where('is_delete', '1')
+            ->get()
+            ->each(function ($item) {
+                $item->arcurl = self::localePrefix() . '/' . $item->article_column->controller . '/' . ($item->slug ?: $item->id) . '.html';
+            });
     }
 
 }

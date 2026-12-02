@@ -21,7 +21,7 @@
                         <div class="input-row ">
                             <label>
                                 <span class="span-input-title">公司名称</span>
-                                <input type="text" class="input" placeholder="请输入" name="company_name" value="{{$company->company_name}}" maxlength="35">
+                                <input type="text" class="input" placeholder="请输入" name="company_name" value="{{$company->company_name}}" maxlength="70">
                             </label>
                         </div>
 
@@ -49,7 +49,7 @@
                         <div class="input-row ">
                             <label>
                                 <span class="span-input-title">公司地址</span>
-                                <input type="text" class="input" placeholder="请输入" name="company_adderss" value="{{$company->company_adderss}}"  maxlength="55">
+                                <input type="text" class="input" placeholder="请输入" name="company_adderss" value="{{$company->company_adderss}}"  maxlength="110">
                             </label>
                         </div>
 
@@ -107,7 +107,7 @@
                         <div class="input-row ">
                             <label>
                                 <span class="span-input-title">其他</span>
-                                <input type="text" class="input" placeholder="请输入" name="company_other" value="{{$company->company_other}}"   maxlength="55">
+                                <input type="text" class="input" placeholder="请输入" name="company_other" value="{{$company->company_other}}"   maxlength="110">
                             </label>
                         </div>
                     </div>

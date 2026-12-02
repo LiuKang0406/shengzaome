@@ -14,8 +14,8 @@
 
         <div class="telBox">
             <div class="topTool">
-                <span><img src="/Static/Home/imgs/tel.png" alt=""> {{$company->company_400}}</span>
-                <span><img src="/Static/Home/imgs/mobile.png" alt=""> {{$company->company_tel}}</span>
+                <a href="tel:{{$company->company_400}}"><span><img src="/Static/Home/imgs/tel.png" alt=""> {{$company->company_400}}</span></a>
+                <a href="tel:{{$company->company_tel}}"><span><img src="/Static/Home/imgs/mobile.png" alt=""> {{$company->company_tel}}</span></a>
             </div>
             <div class="bottom">7×24 Hour Free Consultation</div>
         </div>
@@ -46,8 +46,16 @@
                 @endif
         </div>
         @endforeach
+        @php
+            $alibabaUrl = trim((string) ($company->company_taobao ?? ''));
+            if ($alibabaUrl === '') {
+                $alibabaUrl = 'https://shszjd.m.en.alibaba.com';
+            } elseif (!preg_match('#^https?://#i', $alibabaUrl)) {
+                $alibabaUrl = 'https://' . $alibabaUrl;
+            }
+        @endphp
         <div class="tao">
-            <a href="https://shszjd.m.en.alibaba.com" target="_blank">
+            <a href="{{ $alibabaUrl }}" target="_blank">
                 <img src="/Static/Home/imgs/alibaba.png" alt=""> Alibaba Store 
             </a>
         </div>

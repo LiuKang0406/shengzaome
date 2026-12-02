@@ -364,6 +364,7 @@ header .telBox {
   justify-content: flex-start;
 }
 .titleTool .left strong,
+.titleTool .left h1,
 .titleTool .left p {
   font-size: 32px;
   font-weight: bold;
@@ -522,6 +523,8 @@ header .telBox {
 .productsList .productsLi > a img {
   width: inherit;
   height: inherit;
+  object-fit: contain;
+  background-color: #fff;
   transition: all 300ms;
   filter: brightness(100%);
 }
@@ -533,10 +536,13 @@ header .telBox {
   font-size: 18px;
   color: #333;
   margin-bottom: 20px;
-  display: block;
-  white-space: nowrap;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
   overflow: hidden;
-  text-overflow: ellipsis;
+  white-space: normal;
+  line-height: 1.5;
+  height: 54px;
   transition: all 300ms;
 }
 .productsList .productsLi > dl dd {
@@ -764,6 +770,7 @@ header .telBox {
   width: inherit;
   height: 223px;
   display: block;
+  object-fit: cover;
 }
 .videoBox .videoLi a div {
   width: 100%;
@@ -855,6 +862,7 @@ header .telBox {
 .newsBox .newsLi > a img {
   width: 100%;
   height: 310px;
+  object-fit: cover;
   filter: brightness(100%);
   transition: all 300ms;
 }
@@ -1237,6 +1245,7 @@ footer .footerBottom .center a {
   align-items: flex-start;
   padding: 20px 20px 0 20px;
   justify-content: space-between;
+  overflow: hidden;
 }
 .container .row .right .listArtilcleLi:hover img {
   filter: brightness(75%);
@@ -1246,6 +1255,7 @@ footer .footerBottom .center a {
   align-items: center;
   justify-content: center;
   margin-right: 20px;
+  flex-shrink: 0;
 }
 .container .row .right .listArtilcleLi > a img {
   width: 190px;
@@ -1256,15 +1266,19 @@ footer .footerBottom .center a {
 }
 .container .row .right .listArtilcleLi dl {
   flex: 1;
+  min-width: 0;
+  overflow: hidden;
 }
 .container .row .right .listArtilcleLi dt a {
   font-size: 18px;
   color: #333;
   font-weight: bold;
-  display: block;
-  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
   overflow: hidden;
-  white-space: nowrap;
+  word-break: break-word;
+  line-height: 1.4;
   margin-bottom: 20px;
 }
 .container .row .right .listArtilcleLi dt a:hover {
@@ -1431,7 +1445,7 @@ footer .footerBottom .center a {
 .listImages .listImagesLi:hover dt a {
   color: #D9001B;
 }
-.listImages .listImagesLi > a {
+.listImages .listImagesLi > a:not(.cardQuote) {
   width: 290px;
   height: 290px;
   display: flex;
@@ -1439,7 +1453,7 @@ footer .footerBottom .center a {
   justify-content: center;
   overflow: hidden;
 }
-.listImages .listImagesLi > a img {
+.listImages .listImagesLi > a:not(.cardQuote) img {
   width: inherit;
   height: inherit;
   transition: all 300ms;
@@ -1452,11 +1466,13 @@ footer .footerBottom .center a {
   font-weight: bold;
   font-size: 18px;
   color: #333;
-  margin-bottom: 20px;
-  display: block;
-  white-space: nowrap;
+  margin-bottom: 12px;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  height: 2.8em;
+  line-height: 1.4;
   overflow: hidden;
-  text-overflow: ellipsis;
   transition: all 300ms;
 }
 .listImages .listImagesLi > dl dd {
@@ -1486,16 +1502,17 @@ footer .footerBottom .center a {
   margin-bottom: 40px;
   overflow: hidden;
 }
-.articleArticle h3,
-.articleArticle h1.articleTitle {
-  font-size: 28px;
-  color: #333;
+.articleArticle h1,
+.articleArticle h3 {
+  font-size: 32px;
+  color: #1a1a1a;
   padding: 40px 40px 10px 40px;
   display: flex;
-  line-height: 1.8;
+  line-height: 1.6;
   align-items: center;
-  font-weight: bold;
+  font-weight: 700;
   justify-content: center;
+  text-align: center;
 }
 .articleArticle .info {
   display: flex;
@@ -1753,4 +1770,577 @@ footer .footerBottom .center a {
   margin: 0 auto;
   overflow: hidden;
   display: block;
+}
+/* 询盘表单：首页 About 区与 /message 页共用 */
+.inquiryForm .formTitle {
+  font-size: 22px;
+  font-weight: bold;
+  color: #004da0;
+  margin: 0 0 16px;
+}
+.inquiryForm .hpField {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+}
+.inquiryForm .formNote {
+  font-size: 12px;
+  color: #999;
+  line-height: 1.6;
+  margin: 4px 0 0;
+}
+.inquiryForm .formTip {
+  display: none;
+  font-size: 14px;
+  line-height: 1.6;
+  padding: 10px 12px;
+  margin: 0 0 14px;
+  border-left: 4px solid #004da0;
+  background-color: #eaf2fb;
+  color: #004da0;
+}
+.inquiryForm .formTip.err {
+  border-left-color: #D9001B;
+  background-color: #fdecee;
+  color: #D9001B;
+}
+.inquiryForm button[disabled] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+header .topTool a {
+  display: flex;
+  align-items: center;
+  color: inherit;
+  text-decoration: none;
+}
+/* 列表页询盘 CTA */
+.listCta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #004da0;
+  padding: 22px 28px;
+  margin-bottom: 24px;
+}
+.listCtaText strong {
+  display: block;
+  font-size: 22px;
+  color: #fff;
+  font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+}
+.listCtaText span {
+  display: block;
+  max-width: 820px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #dbe7f5;
+}
+.listCtaBtn {
+  flex-shrink: 0;
+  margin-left: 24px;
+  background-color: #D9001B;
+  color: #fff;
+  font-size: 16px;
+  font-weight: bold;
+  height: 35px;
+  padding: 0 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 300ms;
+}
+.listCtaBtn:hover {
+  background-color: #fff;
+  color: #D9001B;
+}
+.listImages .listImagesLi > .cardQuote {
+  display: block;
+  width: 250px;
+  margin: 10px auto 20px;
+  text-align: center;
+  background-color: #D9001B;
+  color: #fff;
+  font-size: 14px;
+  height: 35px;
+  line-height: 35px;
+  transition: all 300ms;
+}
+.listImages .listImagesLi > .cardQuote:hover {
+  background-color: #004da0;
+}
+/* 产品详情页销售化 */
+.salesActions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 16px 0 24px;
+}
+.salesActions a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  padding: 0 26px;
+  font-size: 16px;
+  font-weight: bold;
+  color: #fff;
+  margin-right: 12px;
+  transition: all 300ms;
+}
+.salesActions .btnQuote {
+  background-color: #D9001B;
+}
+.salesActions .btnQuote:hover {
+  background-color: #b30017;
+}
+.salesActions .btnWa {
+  background-color: #25D366;
+}
+.salesActions .btnWa:hover {
+  background-color: #1da851;
+}
+.salesActions span {
+  font-size: 13px;
+  color: #999;
+}
+.salesTrust {
+  display: flex;
+  flex-wrap: wrap;
+  border-top: 1px solid #eee;
+  border-bottom: 1px solid #eee;
+  padding: 18px 0;
+  margin: 24px 0;
+}
+.salesTrust span {
+  flex: 1;
+  min-width: 180px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: bold;
+  color: #004da0;
+  padding: 0 10px;
+}
+.salesTrust span + span {
+  border-left: 1px solid #eee;
+}
+.inquiryBlock {
+  background-color: #fff;
+  padding: 30px 34px;
+  margin: 30px 0;
+  border-top: 5px solid #D9001B;
+  box-shadow: 5px 5px 7px #ddd;
+  scroll-margin-top: 90px;
+}
+.inquiryBlock h2 {
+  font-size: 26px;
+  color: #004da0;
+  font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+  margin: 0 0 8px;
+}
+.inquiryBlock .inquirySub {
+  font-size: 14px;
+  color: #888;
+  line-height: 1.6;
+  margin: 0 0 20px;
+}
+.inquiryBlock .formLi {
+  display: flex;
+  margin-bottom: 15px;
+}
+.inquiryBlock .formLi input {
+  flex: 1;
+  height: 45px;
+  border: 1px solid #ddd;
+  padding: 0 15px;
+  font-size: 14px;
+  outline: none;
+}
+.inquiryBlock .formLi textarea {
+  flex: 1;
+  min-height: 120px;
+  border: 1px solid #ddd;
+  padding: 12px 15px;
+  font-size: 14px;
+  font-family: Arial, Helvetica, sans-serif;
+  outline: none;
+}
+.inquiryBlock .formLi button {
+  height: 45px;
+  padding: 0 45px;
+  background-color: #004da0;
+  color: #fff;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+}
+.inquiryBlock .mr20px {
+  margin-right: 15px;
+}
+.relatedBlock {
+  margin: 40px 0 20px;
+}
+.relatedBlock h2 {
+  font-size: 26px;
+  color: #004da0;
+  font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+  margin: 0 0 18px;
+}
+.relatedList {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 -8px;
+}
+.relatedLi {
+  width: calc(25% - 16px);
+  margin: 0 8px 16px;
+  background-color: #fff;
+  box-shadow: 5px 5px 7px #ddd;
+  padding: 12px;
+  transition: all 300ms;
+}
+.relatedLi:hover {
+  box-shadow: 0 0 10px #bbb;
+}
+.relatedImg {
+  height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.relatedImg img {
+  max-width: 100%;
+  max-height: 100%;
+}
+.relatedLi strong {
+  display: block;
+  height: 42px;
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #333;
+  overflow: hidden;
+}
+.relatedLi em {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  font-style: normal;
+  color: #D9001B;
+}
+/* 详情页新增模块与正文左对齐（正文左右内边距各 40px）；询盘表单模块铺满容器 */
+.salesActions,
+.salesTrust,
+.relatedBlock {
+  margin-left: 40px;
+  margin-right: 40px;
+}
+/* 商品参数表（有值时展示） */
+.paramBlock {
+  margin: 30px 40px 0;
+}
+.paramBlock h2 {
+  font-size: 20px;
+  color: #004da0;
+  border-left: 5px solid #D9001B;
+  padding-left: 12px;
+  margin: 0 0 14px;
+}
+.paramTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.paramTable th {
+  width: 180px;
+  text-align: left;
+  vertical-align: top;
+  font-weight: bold;
+  color: #333;
+  background-color: #f5f7fa;
+  padding: 10px 14px;
+  border: 1px solid #e6e6e6;
+}
+.paramTable td {
+  padding: 10px 14px;
+  border: 1px solid #e6e6e6;
+  color: #666;
+  line-height: 1.7;
+}
+/* 说明书下载 */
+.salesActions .btnManual {
+  background-color: #004da0;
+}
+.salesActions .btnManual:hover {
+  background-color: #003a7a;
+}
+.manualDownload {
+  display: flex;
+  align-items: center;
+  margin: 24px 40px 0;
+  padding: 20px 24px;
+  background-color: #f5f7fa;
+  border: 1px solid #e0e6ef;
+  border-left: 5px solid #D9001B;
+}
+.manualType {
+  width: 56px;
+  height: 64px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #D9001B;
+  color: #fff;
+  font-weight: bold;
+  font-size: 15px;
+  margin-right: 20px;
+}
+.manualMeta {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.manualMeta strong {
+  font-size: 16px;
+  color: #333;
+  margin-bottom: 6px;
+}
+.manualMeta small {
+  font-size: 13px;
+  color: #888;
+}
+.manualBtn {
+  background-color: #004da0;
+  color: #fff;
+  font-weight: bold;
+  font-size: 15px;
+  padding: 12px 24px;
+  white-space: nowrap;
+  transition: all 300ms;
+}
+.manualBtn:hover {
+  background-color: #003a7a;
+}
+.manualHelp {
+  margin: 30px 40px 10px;
+  padding: 22px 24px;
+  background-color: #fff;
+  border: 1px solid #eee;
+}
+.manualHelp strong {
+  font-size: 16px;
+  color: #004da0;
+}
+.manualHelp p {
+  font-size: 14px;
+  color: #666;
+  margin: 8px 0 14px;
+}
+.manualHelpLinks a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 0 22px;
+  color: #fff;
+  font-weight: bold;
+  font-size: 14px;
+  margin-right: 12px;
+  transition: all 300ms;
+}
+.manualHelpLinks .manualWa {
+  background-color: #25D366;
+}
+.manualHelpLinks .manualWa:hover {
+  background-color: #1da851;
+}
+.manualHelpLinks .manualQuote {
+  background-color: #D9001B;
+}
+.manualHelpLinks .manualQuote:hover {
+  background-color: #b30017;
+}
+/* 说明书 ↔ 产品关联 */
+.relatedManuals {
+  margin: 30px 0;
+}
+.relatedManuals h2,
+.relatedProducts h2 {
+  font-size: 20px;
+  color: #004da0;
+  border-left: 5px solid #D9001B;
+  padding-left: 12px;
+  margin-bottom: 16px;
+}
+.relatedManuals ul {
+  background-color: #fff;
+  border: 1px solid #eee;
+}
+.relatedManuals li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  border-bottom: 1px solid #f2f2f2;
+}
+.relatedManuals li:last-child {
+  border-bottom: none;
+}
+.relatedManuals .mName {
+  flex: 1;
+  margin-right: 20px;
+  font-size: 15px;
+  color: #333;
+}
+.relatedManuals .mName:hover {
+  color: #D9001B;
+}
+.relatedManuals .mBtn {
+  height: 34px;
+  padding: 0 18px;
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  background-color: #004da0;
+  color: #fff;
+  font-size: 13px;
+  font-weight: bold;
+}
+.relatedManuals .mBtn:hover {
+  background-color: #003a7a;
+}
+.manualModels {
+  margin: 20px 40px 0;
+  font-size: 14px;
+  color: #666;
+}
+.manualModels strong {
+  margin-left: 6px;
+  color: #004da0;
+}
+.relatedProducts {
+  margin: 30px 40px 10px;
+}
+.rpList {
+  display: flex;
+  flex-wrap: wrap;
+}
+.rpItem {
+  width: 23.5%;
+  margin: 0 2% 20px 0;
+  padding: 10px;
+  background-color: #fff;
+  border: 1px solid #eee;
+  text-align: center;
+  transition: all 300ms;
+}
+.rpItem:nth-child(4n) {
+  margin-right: 0;
+}
+.rpItem:hover {
+  box-shadow: 0 0 10px #ddd;
+}
+.rpItem img {
+  width: 100%;
+  height: 150px;
+  object-fit: contain;
+  margin-bottom: 8px;
+}
+.rpItem span {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font-size: 13px;
+  color: #333;
+  line-height: 1.5;
+}
+/* 表单提交成功页 */
+.thankYou {
+  width: 1240px;
+  margin: 40px auto 60px;
+}
+.tyBox {
+  padding: 60px 40px;
+  background-color: #fff;
+  box-shadow: 5px 5px 7px #ddd;
+  text-align: center;
+}
+.tyIcon {
+  width: 72px;
+  height: 72px;
+  line-height: 72px;
+  margin: 0 auto 24px;
+  border-radius: 50%;
+  background-color: #25D366;
+  color: #fff;
+  font-size: 38px;
+}
+.tyBox h1 {
+  font-size: 34px;
+  color: #004da0;
+  margin-bottom: 16px;
+  font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+}
+.tyMsg {
+  font-size: 17px;
+  color: #333;
+  margin-bottom: 10px;
+}
+.tyHint {
+  font-size: 14px;
+  color: #888;
+  margin-bottom: 26px;
+}
+.tyLinks {
+  display: flex;
+  justify-content: center;
+}
+.tyLinks a {
+  height: 44px;
+  padding: 0 28px;
+  margin: 0 8px;
+  display: flex;
+  align-items: center;
+  color: #fff;
+  font-size: 15px;
+  font-weight: bold;
+  transition: all 300ms;
+}
+.tyLinks .tyWa {
+  background-color: #25D366;
+}
+.tyLinks .tyWa:hover {
+  background-color: #1da851;
+}
+.tyLinks .tyHome {
+  background-color: #004da0;
+}
+.tyLinks .tyHome:hover {
+  background-color: #003a7a;
+}
+.tyNext {
+  display: flex;
+  justify-content: center;
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid #eee;
+}
+.tyNext li {
+  margin: 0 18px;
+}
+.tyNext a {
+  font-size: 14px;
+  color: #666;
+}
+.tyNext a:hover {
+  color: #D9001B;
 }

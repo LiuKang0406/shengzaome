@@ -164,6 +164,13 @@ class ColumnController extends CommonController
 
         $id=$data['id'];
         unset($data['id']);
+        // 中文内容变更后清空英文快照，避免前台仍展示旧的 content_en
+        if (isset($data['content'])) {
+            $oldColumn = $column->where('id', $id)->first();
+            if ($oldColumn && trim((string) $data['content']) !== trim((string) $oldColumn->content)) {
+                $data['content_en'] = '';
+            }
+        }
         // 还需要做判断----------------------------------------------
                 // 判断栏目名称是否存在？
                 $hastype_name=$column->where('type_name',$data['type_name'])->where('id','!=',$id)->first();

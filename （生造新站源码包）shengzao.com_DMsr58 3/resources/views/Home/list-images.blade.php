@@ -11,7 +11,6 @@
 
 <body>
     @include('Home.Public.header')
-    @include('Home.Public.banner')
 
     <div class="container">
         <div class="row">
@@ -20,6 +19,7 @@
             </div>
             <div class="right">
                 @include('Home.Public.breadmenu')
+                @include('Home.Public.list-cta')
                 <div class="listImages">
                     @foreach ($list as $item)
                     <div class="listImagesLi">
@@ -28,9 +28,9 @@
                         </a>
                         <dl>
                             <dt><a href="{{$item->arcurl}}">{{$item->title}}</a></dt>
-                            <dd>Series: <a href="/{{$item->article_column->controller}}">{{$item->article_column->type_name}}</a></dd>
                             <dd>Model: {{$item->conf_data['arccfg_xinghao'] ?? '-' }}</dd>
                         </dl>
+                        <a class="cardQuote" href="/message?model={{ urlencode($item->conf_data['arccfg_xinghao'] ?? $item->title) }}">Get a Quote</a>
                     </div>
                     @endforeach
                 </div>
@@ -56,6 +56,7 @@
                         <a href="javascript:void(0);" style="pointer-events: none; cursor: default;">Next</a>
                     @endif
                 </div>
+                @include('Home.Public.list-cta')
             </div>
         </div>
     </div>

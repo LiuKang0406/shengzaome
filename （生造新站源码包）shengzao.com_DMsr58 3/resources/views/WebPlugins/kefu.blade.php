@@ -4,7 +4,7 @@
 </style>
 <div id="_kefu">
     <div class='_wa'>
-        <a href="https://wa.me/{{ $company->whatsapp_number ?? '8617600380406' }}" target="_blank" rel='nofollow'>
+        <a href="https://wa.me/{{ $company->whatsapp_number ?? '8618103718582' }}" target="_blank" rel='nofollow'>
             <img src="/Static/Plugins/kefu/wa.svg" alt=""> WhatsApp Chat
         </a>
     </div>

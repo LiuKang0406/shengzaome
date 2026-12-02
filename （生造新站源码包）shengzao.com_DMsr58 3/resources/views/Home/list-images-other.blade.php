@@ -11,7 +11,6 @@
 
 <body>
     @include('Home.Public.header')
-    @include('Home.Public.banner')
 
     <div class="container">
         <div class="row">
@@ -20,6 +19,7 @@
             </div>
             <div class="right">
                 @include('Home.Public.breadmenu')
+                @include('Home.Public.list-cta')
                 <div class="listImages">
                     @foreach ($list as $item)
                     <div class="listImagesLi">
@@ -54,6 +54,7 @@
                         <a href="javascript:void(0);" style="pointer-events: none; cursor: default;">Next</a>
                     @endif
                 </div>
+                @include('Home.Public.list-cta')
             </div>
         </div>
     </div>

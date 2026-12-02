@@ -12,7 +12,9 @@ Route::group(array('prefix'=>'/','namespace'=>'Home\Home',"middleware"=>["CheckW
 
     // ===== 正常前端路由 =====
     Route::get('/',                         'HomeController@index')             ->name('index.index');
+    Route::get('thank-you',                 'HomeController@thankYou')           ->name('thankyou');
     Route::post('/idxmessage',              'MessageindexController@create')    ->name('idxmessage.create');
     Route::get('/{category}',               'CategoryController@details')       ->where('category', '[a-z]+')                               ->name('category.details');
     Route::get('/{category}/{aid}.html',    'ArticleController@details')        ->where('aid', '[0-9]+')    ->where('category', '[a-z]+')   ->name('article.details');
+    Route::get('/{category}/{aid}.html',    'ArticleController@details')        ->where('aid', '[A-Za-z0-9_-]+')    ->where('category', '[a-z]+')   ->name('article.slug');
 });

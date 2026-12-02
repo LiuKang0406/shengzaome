@@ -89,12 +89,20 @@ class ArticleController extends CommonController
         $shtml = '';
         foreach ($data as $item) {
             if ($item->fieldtype == 'input') {
+                $manualAttr = '';
+                $pdfBtn = '';
+                $maxlen = 100;
+                if ($item->fieldconfig === 'arccfg_manual') {
+                    $maxlen = 255;
+                    $manualAttr = ' id="manualPdf' . $item->id . '"';
+                    $pdfBtn = '<button type="button" class="btnPdfUpload" data-input="manualPdf' . $item->id . '">Upload PDF</button><span class="pdfUploadTip"></span>';
+                }
                 $shtml .= <<<EOF
                 <input type="hidden" name="custom[$item->id][conf_name]" value="$item->fieldconfig">
                 <div class="input-row">
                     <label>
                         <span class="span-input-title">$item->fieldname</span>
-                        <input type="text" class="input" placeholder="请输入" name="custom[$item->id][conf_value]"  maxlength="100">
+                        <input type="text" class="input"{$manualAttr} placeholder="请输入" name="custom[$item->id][conf_value]"  maxlength="$maxlen">{$pdfBtn}
                     </label>
                 </div>
 EOF;
@@ -307,12 +315,20 @@ EOF;
         $shtml = '';
         foreach ($data as $key => $item) {
             if ($item->fieldtype == 'input') {
+                $manualAttr = '';
+                $pdfBtn = '';
+                $maxlen = 100;
+                if ($item->fieldconfig === 'arccfg_manual') {
+                    $maxlen = 255;
+                    $manualAttr = ' id="manualPdf' . $key . '"';
+                    $pdfBtn = '<button type="button" class="btnPdfUpload" data-input="manualPdf' . $key . '">Upload PDF</button><span class="pdfUploadTip"></span>';
+                }
                 $shtml .= <<<EOF
                 <input type="hidden" name="custom[$key][conf_name]" value="$item->fieldconfig">
                 <div class="input-row">
                     <label>
                         <span class="span-input-title">$item->fieldname</span>
-                        <input type="text" class="input" placeholder="请输入" name="custom[$key][conf_value]" value="$item->fielddefaultvalue"  maxlength="100">
+                        <input type="text" class="input"{$manualAttr} placeholder="请输入" name="custom[$key][conf_value]" value="$item->fielddefaultvalue"  maxlength="$maxlen">{$pdfBtn}
                     </label>
                 </div>
 EOF;
@@ -519,6 +535,31 @@ EOF;
     }
 
 
+    /**
+     * URL Slug 规范化：仅保留小写字母、数字、短横线；重复时追加随机后缀
+     */
+    private function normalizeSlug($slug, $excludeId = null)
+    {
+        $slug = strtolower(trim((string) $slug));
+        if ($slug === '') {
+            return '';
+        }
+        $slug = preg_replace('/[^a-z0-9\-]+/', '-', $slug);
+        $slug = trim(preg_replace('/-+/', '-', $slug), '-');
+        $slug = substr($slug, 0, 170);
+        if ($slug === '') {
+            return '';
+        }
+        $query = Article::where('slug', $slug);
+        if ($excludeId) {
+            $query->where('id', '<>', $excludeId);
+        }
+        if ($query->exists()) {
+            $slug = $slug . '-' . substr(md5(uniqid('', true)), 0, 6);
+        }
+        return $slug;
+    }
+
     public function article_create(Request $request)
     {
         $data = $request->input();
@@ -555,6 +596,9 @@ EOF;
         if ($hastitle != 0) {
             return ['state' => '0', 'info' => '创建失败，标题存在重复的了'];
         }
+
+        // URL Slug：留空则继续使用 ID 链接
+        $data['slug'] = $this->normalizeSlug($data['slug'] ?? '');
 
 
         $aid = $article->insertGetId($data);
@@ -630,6 +674,9 @@ EOF;
             return ['state' => '0', 'info' => '创建失败，标题必须填写'];
         }
         $data['updated_at'] = date('Y-m-d H:i:s', time());
+
+        // URL Slug：留空则继续使用 ID 链接
+        $data['slug'] = $this->normalizeSlug($data['slug'] ?? '', $id);
 
         // 中文内容（标题/简介/关键词/正文及详情图片）有改动时，旧的英文副本 *_en 已过期：
         // 清空对应字段，让前台回退到最新中文内容，再由页面的 Google Translate 自动翻译成英文
