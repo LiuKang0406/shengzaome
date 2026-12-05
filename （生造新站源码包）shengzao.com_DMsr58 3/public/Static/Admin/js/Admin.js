@@ -298,6 +298,7 @@ var content_text = function (content_obj) {
         images_reuse_filename: true,
         fontsize_formats: '12px 13px 14px 15px 16px 17px 18px 19px 20px 21px 22px 23px 24px 36px 48px',
         content_style: "img {max-width:100%;}",
+        content_css: 'default,/Static/Home/style/article-content.css?v=20261204a',
         convert_urls: false,
         file_picker_callback:function (callback, value, meta) {
             if (meta.filetype == 'media'){

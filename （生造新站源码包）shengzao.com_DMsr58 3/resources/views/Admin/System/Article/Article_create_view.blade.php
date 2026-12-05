@@ -328,6 +328,15 @@
             };
             ajaxPostSuccessReload(obj);
         })
+
+        // 根据栏目自动切换「自动内链」默认值
+        // 关于生造子栏目(2,3,4,5) + 新闻资讯子栏目(23,24,25,26) 默认开启
+        var AUTO_LINK_CIDS = [2, 3, 4, 5, 23, 24, 25, 26];
+        $('select[name="cid"]').on('change', function () {
+            var cid = parseInt($(this).val(), 10);
+            var shouldOn = AUTO_LINK_CIDS.indexOf(cid) !== -1;
+            $('input[name="autolink"][value="' + (shouldOn ? '1' : '0') + '"]').prop('checked', true);
+        });
     </script>
 </body>
 

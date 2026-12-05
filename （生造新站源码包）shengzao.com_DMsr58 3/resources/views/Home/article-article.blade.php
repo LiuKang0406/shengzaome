@@ -34,7 +34,7 @@
                         <small class="back" onclick="history.back()">Back</small>
                     </div>
                     <div class="desc">Summary: {{$article->description}}</div>
-                    <article>{!!$article->content!!}</article>
+                    <article>{!!$article->processed_content!!}</article>
                     @php
                         $waNumber = $company->whatsapp_number ?? '8618103718582';
                         $waText = rawurlencode('Inquiry Source: ' . url()->current());

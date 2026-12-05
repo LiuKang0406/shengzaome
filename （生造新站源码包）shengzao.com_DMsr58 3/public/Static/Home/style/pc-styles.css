@@ -31,6 +31,7 @@ body {
   align-items: center;
   justify-content: center;
   background-color: #fff;
+  position: relative;
   box-shadow: 0 0 6px 0 rgba(107, 66, 66, 0.08);
 }
 .top::before {
@@ -1502,18 +1503,6 @@ footer .footerBottom .center a {
   margin-bottom: 40px;
   overflow: hidden;
 }
-.articleArticle h1,
-.articleArticle h3 {
-  font-size: 32px;
-  color: #1a1a1a;
-  padding: 40px 40px 10px 40px;
-  display: flex;
-  line-height: 1.6;
-  align-items: center;
-  font-weight: 700;
-  justify-content: center;
-  text-align: center;
-}
 .articleArticle .info {
   display: flex;
   align-items: center;
@@ -1533,23 +1522,6 @@ footer .footerBottom .center a {
   color: #999;
   line-height: 1.8;
 }
-.articleArticle article {
-  padding: 20px 40px 20px 40px;
-  font-size: 16px;
-  color: #666;
-  line-height: 1.8;
-}
-.articleArticle article * {
-  max-width: 100%;
-}
-.articleArticle article img {
-  max-width: 100%;
-  height: auto;
-}
-.articleArticle article video {
-  width: 100%!important;
-  height: auto;
-}
 /* 视频观看页：大播放器（16:9，最大 960px） */
 .articleArticle.videoWatch .videoPlayer {
   margin: 0 0 24px;
@@ -1563,10 +1535,6 @@ footer .footerBottom .center a {
   height: auto;
   margin: 0 auto;
   background-color: #000;
-}
-.articleArticle article div,
-.articleArticle article p {
-  margin-bottom: 10px;
 }
 .articleArticle .wraing {
   padding: 20px 40px;

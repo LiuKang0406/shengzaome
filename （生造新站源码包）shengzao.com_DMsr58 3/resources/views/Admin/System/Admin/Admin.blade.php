@@ -93,20 +93,14 @@
 
 
 
-                    <!--<dl>-->
-                    <!--    <dt><small><img src="/Static/Admin/icons/robs.png" alt=""></small><span>自动发布</span></dt>-->
-                    <!--    <dd>-->
-                    <!--        <div class="li">-->
-                    <!--            <a href="{{route('keywords_auto.index')}}" target="rightiframe"><span>关键词库</span></a>-->
-                    <!--        </div>-->
-                    <!--        <div class="li">-->
-                    <!--            <a href="{{route('aikeys.index')}}" target="rightiframe"><span>密钥管理</span></a>-->
-                    <!--        </div>-->
-                    <!--        <div class="li">-->
-                    <!--            <a href="{{route('ai.index')}}" target="rightiframe"><span>智能创作</span></a>-->
-                    <!--        </div>-->
-                    <!--    </dd>-->
-                    <!--</dl>-->
+                    <dl>
+                        <dt><small><img src="/Static/Admin/icons/robs.png" alt=""></small><span>SEO工具</span></dt>
+                        <dd>
+                            <div class="li">
+                                <a href="{{route('keyword_links.index')}}" target="rightiframe"><span>自动内链</span></a>
+                            </div>
+                        </dd>
+                    </dl>
 
                     <dl>
                         <dt><small><img src="/Static/Admin/icons/7.png" alt=""></small><span>网站设置</span></dt>

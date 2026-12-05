@@ -8,6 +8,7 @@
     <meta name="robots" content="noindex, nofollow" />
     <meta name="description" content="Thank you for contacting Shengzao. Our sales engineers will reply within 12 hours." />
     @include('Home.Public.resouce')
+    @include('Home.Public.analytics')
 </head>
 
 <body>

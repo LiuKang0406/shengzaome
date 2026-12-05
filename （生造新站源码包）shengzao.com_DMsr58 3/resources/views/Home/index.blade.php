@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+    <meta name="google-site-verification" content="-zHXGzIBb8NlBdbs1_A46GSNbJL2bVuPMBaaYF4n85k" />
     @php
         $seo_title = 'Welding Equipment Manufacturer | Cold Welders & Spot Welders';
         $seo_site_name = 'Shengzao';

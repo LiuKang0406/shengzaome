@@ -106,3 +106,5 @@
     @json($seo_video)
     </script>
     @endif
+
+    @include('Home.Public.analytics')

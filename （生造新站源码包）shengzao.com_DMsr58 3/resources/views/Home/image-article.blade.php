@@ -98,7 +98,7 @@
                     <div class="atoptitle">
                         <strong>Introduction</strong>
                     </div>
-                    <article class="articlePro">{!!$article->content!!}</article>
+                    <article class="articlePro">{!!$article->processed_content!!}</article>
                     @if(isset($relatedManuals) && $relatedManuals->count())
                     <div class="relatedManuals">
                         <h2>Manuals &amp; Downloads</h2>

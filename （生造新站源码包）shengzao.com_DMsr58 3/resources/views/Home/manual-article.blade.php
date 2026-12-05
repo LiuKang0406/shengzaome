@@ -83,7 +83,7 @@
                     </div>
                     @endif
 
-                    <article>{!!$article->content!!}</article>
+                    <article>{!!$article->processed_content!!}</article>
 
                     <div class="manualHelp">
                         <strong>Can't find the manual for your model?</strong>

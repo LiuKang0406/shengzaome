@@ -87,7 +87,7 @@
 
                     <div class="desc">Summary: {{$article->description}}</div>
                     @if ($contentHtml !== '')
-                    <article>{!! $contentHtml !!}</article>
+                    <article>{!! \App\Models\Article::applyAutoLink($contentHtml, $article->autolink ?? '0') !!}</article>
                     @endif
 
                     @php

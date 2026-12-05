@@ -151,6 +151,15 @@ Route::group(array('prefix' => 'system', 'namespace' => 'Admin\System',"middlewa
     Route::post('keywords_delete',               'KeywordsautoController@keywords_delete')->name('keywords_auto.keywords_delete');
     Route::post('keywords_delete_one',           'KeywordsautoController@keywords_delete_one')->name('keywords_auto.keywords_delete_one');
 
+    # Keyword Inner Links（自动内链）
+    Route::get('keyword_links',                  'KeywordLinkController@index')->name('keyword_links.index');
+    Route::post('keyword_links_create',           'KeywordLinkController@create')->name('keyword_links.create');
+    Route::post('keyword_links_update',          'KeywordLinkController@update')->name('keyword_links.update');
+    Route::post('keyword_links_delete',          'KeywordLinkController@delete')->name('keyword_links.delete');
+    Route::post('keyword_links_delete_one',      'KeywordLinkController@deleteOne')->name('keyword_links.delete_one');
+    Route::post('keyword_links_updatestate',     'KeywordLinkController@updateState')->name('keyword_links.updatestate');
+    Route::get('keyword_links_flush',            'KeywordLinkController@flush')->name('keyword_links.flush');
+
     # Administrators
     Route::get('administrators',                 'AdministratorsController@index')->name('administrators.index');
     Route::get('administrators_userinfo',        'AdministratorsController@administrators_userinfo')->name('administrators.administrators_userinfo');

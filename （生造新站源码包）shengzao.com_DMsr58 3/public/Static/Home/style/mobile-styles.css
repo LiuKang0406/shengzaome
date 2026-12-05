@@ -941,37 +941,6 @@ footer .footerBottom {
   margin: 3vw;
   background-color: #fff;
 }
-.articleArticle h1,
-.articleArticle h3 {
-  line-height: 1.5;
-  font-size: 24px;
-  font-weight: 700;
-  color: #1a1a1a;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  margin-bottom: 3vw;
-}
-.articleArticle article p,
-.articleArticle article div {
-  line-height: 1.8;
-  color: #666;
-  font-size: 14px;
-  margin-bottom: 3vw;
-  text-align: justify;
-}
-.articleArticle article img {
-  width: 100%!important;
-  height: auto;
-}
-.articleArticle article video {
-  width: 100%!important;
-  height: auto;
-}
-.articleArticle article * {
-  max-width: 100%;
-}
 .articleArticle .wraing {
   padding: 3vw;
   background-color: #D9001B;
