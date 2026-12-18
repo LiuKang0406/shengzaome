@@ -21,12 +21,195 @@ class Article extends Model
     protected $appends = ['processed_content'];
 
     /**
-     * 自动内链处理后的正文。
-     * 当 autolink='1' 时，从 cms_keyword_links 取启用关键词，替换正文中的关键词为内链。
+     * 自动内链 + 视频 URL 识别处理后的正文。
+     * 流程：先把 YouTube/Vimeo 等视频链接转成 iframe embed，再做关键词内链替换。
      */
     public function getProcessedContentAttribute(): string
     {
-        return self::applyAutoLink((string) ($this->attributes['content'] ?? ''), $this->attributes['autolink'] ?? '0');
+        $content = (string) ($this->attributes['content'] ?? '');
+        $content = self::convertVideoUrls($content);
+        return self::applyAutoLink($content, $this->attributes['autolink'] ?? '0');
+    }
+
+    /**
+     * 正文中视频 URL 自动识别：把 <video>/<source> 里的 YouTube/Vimeo URL 转成 iframe embed。
+     * 也处理裸写的 YouTube/Vimeo URL 链接（a href 或纯文本）。
+     *
+     * 支持格式：
+     *   youtube.com/watch?v=XXX
+     *   youtube.com/shorts/XXX
+     *   youtube.com/embed/XXX
+     *   youtu.be/XXX
+     *   //www.youtube.com/shorts/XXX（无 scheme）
+     *   vimeo.com/123456
+     *   player.vimeo.com/video/123456
+     *   纯 11 位 YouTube ID
+     */
+    public static function convertVideoUrls(string $html): string
+    {
+        if ($html === '') {
+            return $html;
+        }
+
+        // MIME 映射（浏览器可直接播放）
+        $mimeMap = [
+            'mp4'  => 'video/mp4',
+            'webm' => 'video/webm',
+            'ogg'  => 'video/ogg',
+            'm4v'  => 'video/mp4', // 浏览器部分支持，按 mp4 容器处理
+        ];
+        // 不可直接播放的格式 → 只给下载
+        $downloadOnly = ['mov', 'avi', 'wmv', 'flv', 'mkv'];
+
+        // 1. <video><source src="..."></source></video> 或 <video src="...">
+        $html = preg_replace_callback(
+            '#<video\b([^>]*)>(.*?)</video>#is',
+            function ($videoMatch) use ($mimeMap, $downloadOnly) {
+                $attrs = $videoMatch[1];
+                $inner = $videoMatch[2];
+
+                // 先在 <source> 里找
+                if (preg_match('#<source[^>]*src=["\']([^"\']+)["\']#i', $inner, $sm)) {
+                    $src = self::_normalizeVideoUrl($sm[1]);
+                    $sourceAttrs = self::_extractSourceAttrs($inner);
+                } elseif (preg_match('#src=["\']([^"\']+)["\']#i', $attrs, $sm)) {
+                    $src = self::_normalizeVideoUrl($sm[1]);
+                    $sourceAttrs = '';
+                } else {
+                    return $videoMatch[0];
+                }
+
+                // YouTube/Vimeo → iframe
+                $detected = self::_detectVideoProvider($src);
+                if ($detected !== null) {
+                    return '<div class="videoIframe" style="position:relative;width:100%;padding-bottom:56.25%;height:0;overflow:hidden;background:#000;">'
+                         . '<iframe src="' . htmlspecialchars($detected['embed'], ENT_QUOTES, 'UTF-8') . '"'
+                         . ' style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;"'
+                         . ' allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"'
+                         . ' allowfullscreen loading="lazy"></iframe>'
+                         . '</div>';
+                }
+
+                // 本地视频：根据扩展名决定 MIME 或降级下载
+                $ext = strtolower(pathinfo(parse_url($src, PHP_URL_PATH) ?? '', PATHINFO_EXTENSION) ?: '');
+                $mime = $mimeMap[$ext] ?? null;
+                $origSrc = $src;
+
+                if (in_array($ext, $downloadOnly, true)) {
+                    // 浏览器不支持的格式：下载提示
+                    return '<div class="videoFallback" style="padding:30px 20px;text-align:center;background:#f5f5f5;border-radius:8px;border:1px solid #e0e0e0;margin:15px 0;">'
+                         . '<p style="color:#555;font-size:15px;margin:0 0 15px 0;">This video format (.'.htmlspecialchars($ext, ENT_QUOTES, 'UTF-8').') cannot be played directly in browsers.</p>'
+                         . '<a href="' . htmlspecialchars($origSrc, ENT_QUOTES, 'UTF-8') . '" download style="display:inline-block;padding:12px 30px;background:#1a73e8;color:#fff;text-decoration:none;border-radius:6px;font-size:14px;">⬇ Download Video</a>'
+                         . '</div>';
+                }
+
+                // 浏览器可播放：替换/补全正确的 type
+                $type = $mime ?? 'video/mp4';
+                // 整理 attrs：先移除 controls/preload/playsinline，之后统一加一套
+                $attrsOut = preg_replace('#\s*(controls|preload\s*=\s*["\'][^"\']+["\']|playsinline)\b#i', '', $attrs);
+                $attrsOut = rtrim($attrsOut) . ' controls preload="metadata" playsinline';
+                $attrsOut = preg_replace('#\s+#', ' ', trim($attrsOut));
+                if ($sourceAttrs !== '') {
+                    // 有 <source src="..."> 结构，整体替换 type（先删旧 type 再补新的）
+                    $inner = preg_replace(
+                        '#(<source[^>]*\bsrc=["\']' . preg_quote($origSrc, '#') . '["\'][^>]*?)(\s+type=["\'][^"\']*["\'])?(\s*/?>)#i',
+                        '$1 type="' . $type . '"$3',
+                        $inner
+                    );
+                } else {
+                    // 只有 <video src="...">，追加 <source>
+                    $inner = '<source src="' . htmlspecialchars($origSrc, ENT_QUOTES, 'UTF-8') . '" type="' . $type . '">';
+                }
+                return '<video ' . $attrsOut . '>' . $inner . '</video>';
+            },
+            $html
+        );
+
+        // 2. <a href="youtube/vimeo">文本</a> → 替换为 iframe embed
+        $html = preg_replace_callback(
+            '#<a\b([^>]*)href=["\']([^"\']*(?:youtube\.com|youtu\.be|vimeo\.com)[^"\']*)["\']([^>]*)>(.*?)</a>#is',
+            function ($m) {
+                $src = self::_normalizeVideoUrl($m[2]);
+                $detected = self::_detectVideoProvider($src);
+                if ($detected === null) {
+                    return $m[0];
+                }
+                return '<div class="videoIframe" style="position:relative;width:100%;padding-bottom:56.25%;height:0;overflow:hidden;background:#000;">'
+                     . '<iframe src="' . htmlspecialchars($detected['embed'], ENT_QUOTES, 'UTF-8') . '"'
+                     . ' style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;"'
+                     . ' allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"'
+                     . ' allowfullscreen loading="lazy"></iframe>'
+                     . '</div>';
+            },
+            $html
+        );
+
+        return $html;
+    }
+
+    /** 无 scheme 的 URL（//youtube.com/...）补 https: */
+    private static function _normalizeVideoUrl(string $url): string
+    {
+        $url = trim($url);
+        if (strpos($url, '//') === 0) {
+            return 'https:' . $url;
+        }
+        return $url;
+    }
+
+    /** 从 <video> 内部 <source> 标签里提取属性字符串（辅助判断是否已有 source） */
+    private static function _extractSourceAttrs(string $inner): string
+    {
+        if (preg_match('#<source\b([^>]*)#i', $inner, $m)) {
+            return $m[1];
+        }
+        return '';
+    }
+
+    /** 提取原 <video> 标签里有意义的属性（width/height/class 等），转为 wrapper style */
+    private static function _preserveVideoAttrs(string $attrs): string
+    {
+        $extra = '';
+        if (preg_match('#\bwidth=["\']?(\d+)["\']?#i', $attrs, $w)) {
+            // 由响应式 padding-bottom 接管，不传
+        }
+        if (preg_match('#\bclass=["\']([^"\']+)["\']#i', $attrs, $c)) {
+            // class 挪到 wrapper div
+        }
+        return $extra;
+    }
+
+    /**
+     * 识别 URL 是否为 YouTube/Vimeo，返回 ['type'=>'youtube'|'vimeo', 'embed'=>'', 'poster'=>''] 或 null
+     */
+    private static function _detectVideoProvider(string $url): ?array
+    {
+        // YouTube
+        if (preg_match('~(?:youtube\.com/(?:shorts/|watch\?v=|embed/|live/)|youtu\.be/)([a-zA-Z0-9_-]{11})~i', $url, $m)) {
+            $id = $m[1];
+            return [
+                'type' => 'youtube',
+                'embed' => "https://www.youtube.com/embed/{$id}",
+                'poster' => "https://img.youtube.com/vi/{$id}/hqdefault.jpg",
+            ];
+        }
+        // 纯 11 位 YouTube ID
+        if (preg_match('~^[a-zA-Z0-9_-]{11}$~', trim($url))) {
+            return [
+                'type' => 'youtube',
+                'embed' => 'https://www.youtube.com/embed/' . trim($url),
+                'poster' => 'https://img.youtube.com/vi/' . trim($url) . '/hqdefault.jpg',
+            ];
+        }
+        // Vimeo
+        if (preg_match('~(?:vimeo\.com/|player\.vimeo\.com/video/)(\d+)~i', $url, $m)) {
+            return [
+                'type' => 'vimeo',
+                'embed' => "https://player.vimeo.com/video/{$m[1]}",
+                'poster' => '',
+            ];
+        }
+        return null;
     }
 
     /**
@@ -221,7 +404,7 @@ RESTORE:
 
 
     # 传递一个栏目ID获取所有后代栏目内容
-    public static function arclist($cid=[],$row=10,$orderBy='id',$sortBy='desc',$flag=''){
+    public static function arclist($cid=[],$row=10,$orderBy='created_at',$sortBy='desc',$flag=''){
         $cids=Column::getAllChildIds($cid);
         $list = self::select(self::$selectField)
         ->with('article_column')
@@ -237,6 +420,7 @@ RESTORE:
         ])
         ->whereIn('cid',$cids)
         ->orderBy($orderBy, $sortBy)
+        ->orderBy('id', 'desc')  // 兜底：同一天内 id 大的（新建的）在前
         ->take($row)
         ->get();
         foreach ($list as $item) {
@@ -303,8 +487,10 @@ RESTORE:
             ['state', '1'],
             ['is_delete', '1']
         ])
-         ->orderByRaw("FIELD(cid, " . implode(',', $cid) . ")")
-        ->orderBy('sort', 'asc')
+        ->orderByRaw("FIELD(cid, " . implode(',', $cid) . ")")
+        ->orderBy('sort', 'desc')           // sort 值大的（手动置顶）在前
+        ->orderBy('created_at', 'desc')     // 创建时间新的在前
+        ->orderBy('id', 'desc')             // 兜底：同日期 id 大的在前
         ->paginate($column->pagination);
 
         $list_article->load('articlemfids');

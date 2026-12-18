@@ -16,6 +16,22 @@ use Illuminate\Http\Request;
 
 class ArticleController extends CommonController
 {
+    /** cms_article 允许写入的真实列白名单（防止 request 里混入访问器字段 /appends 属性导致 SQL 报错） */
+    protected static $allowedColumns = [
+        'cid','title','slug','title_en','shorttitle','sort','flag','click',
+        'writer','source','atlas','litpic','bigpic','keywords','keywords_en',
+        'description','description_en','state','target','comment','autolink',
+        'template_state','template','fabulous','is_delete','content','content_en',
+        'created_at','updated_at',
+    ];
+
+    /** 把 request input 过滤为 allowedColumns 白名单内的字段 */
+    protected function filterInput(array $data, bool $includeId = false): array
+    {
+        $allowed = self::$allowedColumns;
+        if ($includeId) $allowed[] = 'id';
+        return array_intersect_key($data, array_flip($allowed));
+    }
     public function index(Request $request)
     {
         $column = new Column();
@@ -52,6 +68,7 @@ class ArticleController extends CommonController
                 }
             })
             ->where('is_delete', '1')
+            ->orderBy('created_at', 'desc')
             ->orderBy('id', 'desc')
             ->paginate(10);
 
@@ -600,6 +617,8 @@ EOF;
         // URL Slug：留空则继续使用 ID 链接
         $data['slug'] = $this->normalizeSlug($data['slug'] ?? '');
 
+        // 白名单过滤：只保留 cms_article 真实存在的列
+        $data = $this->filterInput($data);
 
         $aid = $article->insertGetId($data);
         if ($aid) {
@@ -621,9 +640,9 @@ EOF;
             }
 
             parent::addLog("创建了一篇文档");  // 日志写入
-            return ['state' => '2', 'info' => '创建成功', 'url' => route('article.index')];
+            return response()->json(['state' => '2', 'info' => '创建成功', 'url' => route('article.index')]);
         } else {
-            return ['state' => '0', 'info' => '创建失败，请联系管理员1'];
+            return response()->json(['state' => '0', 'info' => '创建失败，请联系管理员1']);
         }
 
         // try {
@@ -692,6 +711,9 @@ EOF;
             }
         }
 
+        // 白名单过滤：只保留 cms_article 真实存在的列（防止 processed_content 等 appends 字段混入）
+        $data = $this->filterInput($data);
+
         $res = $article->where('id', $id)->update($data);
         if ($res) {
             if (isset($custom)) {
@@ -716,9 +738,9 @@ EOF;
                 }
             }
             parent::addLog("更新了一篇文档");  // 日志写入
-            return ['state' => '2', 'info' => '修改成功', 'url' => route('article.index')];
+            return response()->json(['state' => '2', 'info' => '修改成功', 'url' => route('article.index')]);
         } else {
-            return ['state' => '0', 'info' => '修改失败，请联系管理员'];
+            return response()->json(['state' => '0', 'info' => '修改失败，请联系管理员']);
         }
     }
 

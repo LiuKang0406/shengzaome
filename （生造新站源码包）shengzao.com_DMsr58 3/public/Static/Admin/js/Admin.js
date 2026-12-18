@@ -6,6 +6,7 @@ var ajaxPostSuccessReload = function (obj) {
         url: obj.url,
         headers: obj.headers,
         data: obj.param,
+        dataType: 'json',
         success: function (msg) {
             $.fn.lodingtip(false);
             // 成功状态刷新当前页面
@@ -21,7 +22,7 @@ var ajaxPostSuccessReload = function (obj) {
             // 失败状态
             if (msg.state == '0') {
                 $.fn.alertshoweasy({
-                    title: msg.info,
+                    title: msg.info || '保存失败',
                     icon: "fa fa-meh-o"
                 });
                 return false;
@@ -36,6 +37,25 @@ var ajaxPostSuccessReload = function (obj) {
                     window.location = msg.url;
                 }, 1500)
             }
+        },
+        error: function (xhr, textStatus, errorThrown) {
+            $.fn.lodingtip(false);
+            var info = '请求失败';
+            try {
+                var r = xhr.responseJSON || {};
+                if (r.info) info = r.info;
+                else if (xhr.responseText && xhr.responseText.indexOf('SQLSTATE') > -1) {
+                    var m = xhr.responseText.match(/SQLSTATE\[[^\]]+\]:\s*(.*)/);
+                    if (m) info = '数据库错误: ' + m[1];
+                } else if (xhr.responseText && xhr.responseText.indexOf('TokenMismatch') > -1) {
+                    info = 'CSRF 令牌已过期，请刷新页面后重试';
+                }
+            } catch (e) {}
+            $.fn.alertshoweasy({
+                title: info,
+                icon: "fa fa-meh-o"
+            });
+            console.error('ajaxPostSuccessReload error:', textStatus, errorThrown, xhr.responseText);
         }
     });
 }
@@ -48,6 +68,7 @@ var ajaxPostSuccessNoReload = function (obj) {
         url: obj.url,
         headers: obj.headers,
         data: obj.param,
+        dataType: 'json',
         success: function (msg) {
             $.fn.lodingtip(false);
             if (msg.state == '1') {
@@ -59,11 +80,23 @@ var ajaxPostSuccessNoReload = function (obj) {
             }
             if (msg.state == '0') {
                 $.fn.alertshoweasy({
-                    title: msg.info,
+                    title: msg.info || '保存失败',
                     icon: "fa fa-meh-o"
                 });
                 return false;
             }
+        },
+        error: function (xhr, textStatus, errorThrown) {
+            $.fn.lodingtip(false);
+            var info = '请求失败';
+            try {
+                if (xhr.responseJSON && xhr.responseJSON.info) info = xhr.responseJSON.info;
+                else if (xhr.responseText && xhr.responseText.indexOf('TokenMismatch') > -1) info = 'CSRF 令牌已过期，请刷新页面后重试';
+            } catch (e) {}
+            $.fn.alertshoweasy({
+                title: info,
+                icon: "fa fa-meh-o"
+            });
         }
     });
 }
@@ -305,19 +338,10 @@ var content_text = function (content_obj) {
                 var formData = new FormData();
                 var input = document.createElement("input");
                 input.setAttribute("type", "file");
-                input.setAttribute("accept", "video/mp4");
+                input.setAttribute("accept", "video/mp4,video/webm,video/quicktime,video/mp4v,video/ogg,video/*");
                 input.onchange = function(e) {
                     let file = this.files[0];
                     $.fn.lodingtip(true);
-                    let ext = (file.name.split(".").pop() || "").toLowerCase();
-                    if (ext !== "mp4") {
-                        $.fn.alertshoweasy({
-                            title: '只支持 MP4 格式（H.264 编码）的视频，请先转码再上传！',
-                            icon: "fa fa-meh-o"
-                        });
-                        $.fn.lodingtip(false);
-                        return false;
-                    }
                     formData.set('file',file);
                     $.ajax({
                         url: videourl,

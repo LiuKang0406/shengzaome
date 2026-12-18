@@ -30,4 +30,12 @@ return [
         'whatsapp_number'  => '8613606142919',
         'whatsapp_qr_path' => '/Static/Home/imgs/whatsapp-qr-echo.jpg',
     ],
+
+    'rowan' => [
+        'company_contact'  => 'Rowan',
+        'company_email'    => '18856619809@163.com',
+        'company_tel'      => '+86 18856619809',
+        'whatsapp_number'  => '8618856619809',
+        'whatsapp_qr_path' => '/Static/Home/imgs/whatsapp-qr-rowan.jpg',
+    ],
 ];

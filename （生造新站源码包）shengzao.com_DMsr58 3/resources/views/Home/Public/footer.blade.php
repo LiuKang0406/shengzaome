@@ -14,7 +14,7 @@
     </div>
     <div class="footerBody">
         <div class="center">
-            @foreach ($web_nav as $item)
+            @foreach ($web_nav as $idx => $item)
                 <div class='{{ isset($top_category) && $item['id'] == $top_category->id ? 'link' : 'link' }}'>
                     <a href="{{ $item['controller'] }}"
                         class="{{ isset($item['dropdown']) ? 'right-icon' : '' }}">{{ $item['type_name'] }} </a>
@@ -25,12 +25,14 @@
                             @endforeach
                         </ul>
                     @endif
+                    @if ($idx === count($web_nav) - 1)
+                    <div class="footerQR">
+                        <img src="{{ $company->whatsapp_qr_path ?? '/Static/Home/imgs/whatsapp-qr.jpg' }}" alt="WhatsApp QR">
+                        <p>Scan WhatsApp</p>
+                    </div>
+                    @endif
                 </div>
             @endforeach
-            <dl>
-                <dt><img src="{{ $company->whatsapp_qr_path ?? '/Static/Home/imgs/whatsapp-qr.jpg' }}" alt="WhatsApp QR"></dt>
-                <dd><strong>Scan WhatsApp to Contact</strong></dd>
-            </dl>
             <dl>
                 <dt>Contact Info</dt>
                 <dd>Contact: {{ $company->company_contact }}</dd>

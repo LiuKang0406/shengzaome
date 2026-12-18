@@ -21,7 +21,25 @@
                 @include('Home.Public.breadmenu')
                 <div class="page">
                         <h2>{{$category->type_name}}</h2>
-                        <div class="pageContent">{!!$category->content!!}</div>
+                        @php
+                            // page 模板优先读取栏目 content，为空时 fallback 到该栏目下的第一条文章
+                            $pageBody = trim((string) ($category->content ?? ''));
+                            if ($pageBody === '') {
+                                $catId = $category->id ?? $category->cid ?? null;
+                                if ($catId) {
+                                    $firstArticle = Illuminate\Support\Facades\DB::table('cms_article')
+                                        ->where('cid', $catId)
+                                        ->where('state', '1')
+                                        ->where('is_delete', '1')
+                                        ->orderByDesc('id')
+                                        ->first(['content']);
+                                    if ($firstArticle && !empty($firstArticle->content)) {
+                                        $pageBody = (string) $firstArticle->content;
+                                    }
+                                }
+                            }
+                        @endphp
+                        <div class="pageContent">{!! $pageBody !== '' ? $pageBody : '<p style="text-align:center;color:#999;">(Content not set yet. Please edit this page from the admin panel → 栏目管理.)</p>' !!}</div>
                 </div>
             </div>
         </div>
