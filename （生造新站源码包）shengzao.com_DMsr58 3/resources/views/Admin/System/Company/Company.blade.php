@@ -21,7 +21,7 @@
                         <div class="input-row ">
                             <label>
                                 <span class="span-input-title">公司名称</span>
-                                <input type="text" class="input" placeholder="请输入" name="company_name" value="{{$company->company_name}}" maxlength="70">
+                                <input type="text" class="input" placeholder="请输入" name="company_name" value="{{$company->company_name}}" maxlength="210">
                             </label>
                         </div>
 

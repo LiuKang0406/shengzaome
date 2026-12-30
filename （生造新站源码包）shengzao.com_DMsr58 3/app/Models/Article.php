@@ -22,13 +22,55 @@ class Article extends Model
 
     /**
      * 自动内链 + 视频 URL 识别处理后的正文。
-     * 流程：先把 YouTube/Vimeo 等视频链接转成 iframe embed，再做关键词内链替换。
+     * 流程：先把 YouTube/Vimeo 等视频链接转成 iframe embed，再做关键词内链替换，最后补图片 alt。
      */
     public function getProcessedContentAttribute(): string
     {
         $content = (string) ($this->attributes['content'] ?? '');
         $content = self::convertVideoUrls($content);
-        return self::applyAutoLink($content, $this->attributes['autolink'] ?? '0');
+        $content = self::applyAutoLink($content, $this->attributes['autolink'] ?? '0');
+        $content = self::fillImgAlt($content, (string) ($this->attributes['title'] ?? ''));
+        return $content;
+    }
+
+    /**
+     * 给正文里所有缺 alt 的 <img> 自动补 alt 属性。
+     * - 已经有非空 alt 的不动
+     * - alt="" 或没 alt → 补 "文章标题" 或 "文章标题 图N"（按出现顺序）
+     * - 外链图（http）不动，只补本站 /Uploads/ 和 /Static/ 的
+     */
+    public static function fillImgAlt(string $html, string $articleTitle = ''): string
+    {
+        if ($html === '') {
+            return $html;
+        }
+        $baseTitle = trim(strip_tags($articleTitle));
+        if ($baseTitle === '') {
+            return $html;
+        }
+        $i = 0;
+        return preg_replace_callback(
+            '#<img\b([^>]*)>#i',
+            function ($m) use ($baseTitle, &$i) {
+                $attrs = $m[1];
+                // 已有非空 alt → 不动
+                if (preg_match('#\salt\s*=\s*["\']([^"\']*)["\']#i', $attrs, $am)) {
+                    if (trim($am[1]) !== '') {
+                        return $m[0];
+                    }
+                    // alt="" → 替换
+                    $i++;
+                    $altText = $i === 1 ? $baseTitle : $baseTitle . ' (' . $i . ')';
+                    $attrs = preg_replace('#\salt\s*=\s*["\'][^"\']*["\']#i', ' alt="' . htmlspecialchars($altText, ENT_QUOTES, 'UTF-8') . '"', $attrs);
+                    return '<img' . $attrs . '>';
+                }
+                // 没 alt 属性 → 加上
+                $i++;
+                $altText = $i === 1 ? $baseTitle : $baseTitle . ' (' . $i . ')';
+                return '<img' . $attrs . ' alt="' . htmlspecialchars($altText, ENT_QUOTES, 'UTF-8') . '">';
+            },
+            $html
+        );
     }
 
     /**

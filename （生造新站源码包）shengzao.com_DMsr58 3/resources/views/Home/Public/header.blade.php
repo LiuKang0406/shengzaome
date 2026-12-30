@@ -59,10 +59,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 $alibabaUrl = 'https://' . $alibabaUrl;
             }
         @endphp
-        <div class="tao">
+        {{-- Alibaba Store 入口已隐藏 --}}
+        {{-- <div class="tao">
             <a href="{{ $alibabaUrl }}" target="_blank">
-                <img src="/Static/Home/imgs/alibaba.png" alt=""> Alibaba Store 
+                <img src="/Static/Home/imgs/alibaba.png" alt=""> Alibaba Store
             </a>
-        </div>
+        </div> --}}
     </div>
 </div>

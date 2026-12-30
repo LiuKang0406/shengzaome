@@ -56,10 +56,65 @@
             'description' => mb_substr(strip_tags($article->description ?? $article->title), 0, 200),
         ];
     }
+
+    // FAQPage JSON-LD：从文章 H2 标签自动提取 Question + Answer
+    $faqJsonLd = null;
+    if (isset($seo_type) && $seo_type === 'article' && isset($article)) {
+        $_html = $article->processed_content ?? '';
+        $_questions = [];
+        if (preg_match_all('#<h2[^>]*>(.*?)</h2>#is', $_html, $_h2s, PREG_OFFSET_CAPTURE)) {
+            $_totalLen = strlen($_html);
+            $_skipPhrases = ['contents', 'overview', 'introduction', 'conclusion', 'summary', 'reference', 'references', 'further reading', 'see also'];
+            foreach ($_h2s[1] as $_idx => $_h2match) {
+                $_qText = trim(strip_tags($_h2match[0]));
+                // 过滤太短 / 纯数字 / 太泛的标题
+                if (strlen($_qText) < 8 || ctype_digit(trim($_qText, '0-9 .'))) continue;
+                $_lower = strtolower($_qText);
+                $_skip = false;
+                foreach ($_skipPhrases as $_sp) {
+                    if (strpos($_lower, $_sp) !== false) { $_skip = true; break; }
+                }
+                if ($_skip) continue;
+
+                // 找 Answer：这个 H2 到下一个 H2 之间的纯文本
+                $_start = $_h2match[1] + strlen($_h2match[0]);
+                $_end = isset($_h2s[0][$_idx + 1]) ? $_h2s[0][$_idx + 1][1] : $_totalLen;
+                $_snippet = substr($_html, $_start, $_end - $_start);
+                $_answerText = trim(preg_replace('/\s+/', ' ', strip_tags($_snippet)));
+                // 取前 400 字符作为 Answer
+                if (strlen($_answerText) > 50 && strlen($_answerText) < 1500) {
+                    $_answerText = mb_substr($_answerText, 0, 400);
+                    // 确保在句尾截断
+                    $_lastDot = strrpos($_answerText, '.');
+                    if ($_lastDot > 200) $_answerText = substr($_answerText, 0, $_lastDot + 1);
+
+                    $_questions[] = [
+                        '@type' => 'Question',
+                        'name' => $_qText,
+                        'acceptedAnswer' => [
+                            '@type' => 'Answer',
+                            'text' => $_answerText,
+                        ],
+                    ];
+                }
+                if (count($_questions) >= 8) break;
+            }
+        }
+        if (!empty($_questions)) {
+            $faqJsonLd = [
+                '@context' => 'https://schema.org',
+                '@type' => 'FAQPage',
+                'mainEntity' => $_questions,
+            ];
+        }
+    }
 @endphp
 
     <!-- SEO Core Tags -->
     <title>{{ $fullTitle }}</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png?v=20261226">
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png?v=20261226">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261226">
     <meta name="keywords" content="{{ $seo_keywords ?? ($webset->web_keywords ?? '') }}" />
     <meta name="description" content="{{ $seo_description ?? $siteDescription }}" />
     <meta name="robots" content="index, follow" />
@@ -97,6 +152,13 @@
     @if (!empty($articleJsonLd))
     <script type="application/ld+json">
     @json($articleJsonLd)
+    </script>
+    @endif
+
+    <!-- JSON-LD FAQPage (auto from H2) -->
+    @if (!empty($faqJsonLd))
+    <script type="application/ld+json">
+    @json($faqJsonLd)
     </script>
     @endif
 

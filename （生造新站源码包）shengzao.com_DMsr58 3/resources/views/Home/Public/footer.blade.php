@@ -82,12 +82,13 @@
             $alibabaUrl = 'https://' . $alibabaUrl;
         }
     @endphp
-    <a href="{{ $alibabaUrl }}" target="_blank">
+    {{-- Alibaba 移动端入口已隐藏 --}}
+    {{-- <a href="{{ $alibabaUrl }}" target="_blank">
         <dl>
             <dt><img src="/Static/Home/imgs/alibaba.png" alt=""></dt>
             <dd>Alibaba</dd>
         </dl>
-    </a>
+    </a> --}}
 </div>
 
 @include('WebPlugins.kefu')

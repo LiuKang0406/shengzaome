@@ -23,7 +23,7 @@
                         <div class="input-row ">
                             <label>
                                 <span class="span-input-title">网站名称</span>
-                                <input type="text" class="input" placeholder="请输入"  name="web_name" maxlength="35" value="{{$webset->web_name}}">
+                                <input type="text" class="input" placeholder="请输入"  name="web_name" maxlength="105" value="{{$webset->web_name}}">
                             </label>
                         </div>
 
@@ -54,7 +54,7 @@
                         <div class="input-row ">
                             <label>
                                 <span class="span-input-title">摘要</span>
-                                <textarea class="textarea" placeholder="请输入" name="web_description" maxlength="255">{{$webset->web_description}}</textarea>
+                                <textarea class="textarea" placeholder="请输入" name="web_description" maxlength="1800">{{$webset->web_description}}</textarea>
                             </label>
                         </div>
 
